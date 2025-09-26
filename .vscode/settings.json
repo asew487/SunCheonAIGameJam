@@ -66,5 +66,8 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj",
     },
-    "dotnet.defaultSolution": "1joGatbeol.sln"
+    "dotnet.defaultSolution": "1joGatbeol.sln",
+    "cSpell.enabledFileTypes": {
+        "csharp": true
+    }
 }
