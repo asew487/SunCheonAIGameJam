@@ -1,20 +1,17 @@
+using MyBox;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PreyData", menuName = "Scriptable Objects/PreyData")]
 public class PreyData : ScriptableObject
 {
-    [Header(" --- ÇØ¾ç»ı¹° ÀÌ¸§, ¼³¸í -----")]
+    [OverrideLabel("í•´ì–‘ìƒë¬¼ ì´ë¦„")]
     public string preyName;
-    [TextArea(2, 5)]
+    [TextArea(2, 5), OverrideLabel("í•´ì–‘ìƒë¬¼ ì„¤ëª…")]
     public string preyDescription;
-
-    [Header(" ----- ½Ç·ç¿§, Æ÷È¹ ½ºÇÁ¶óÀÌÆ®")]
-    public Sprite silhouetteSprite;
+    [OverrideLabel("í•´ì–‘ìƒë¬¼ í¬íš ì´ë¯¸ì§€")]
     public Sprite capturedSprite;
-
-    [Header(" ----- Ä®·Î¸®, ¹«°Ô -----")]
-    [Min(0f)] public float preyCalorie;
-    [Min(0f)] public float preyWeight;
-
-    // + ÇØ¾ç »ı¹° Æ¼¾î int ? Enum?
+    [Min(0f), OverrideLabel("í•´ì–‘ìƒë¬¼ ì¹¼ë¡œë¦¬")]
+    public float preyCalorie;
+    [Min(0f), OverrideLabel("í•´ì–‘ìƒë¬¼ ë¬´ê²Œ")]
+    public float preyWeight;
 }
