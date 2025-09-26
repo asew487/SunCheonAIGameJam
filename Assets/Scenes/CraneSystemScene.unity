@@ -394,10 +394,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7998320b49f9b874a87fc7901e4af637, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  side: 1
   closeSpeed: 50
   maxCloseAngle: 0
-  IsGrabStart: 0
 --- !u!1 &288998003
 GameObject:
   m_ObjectHideFlags: 0
@@ -428,7 +426,8 @@ Transform:
   m_LocalPosition: {x: 0, y: -0.404, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 363580570}
   m_Father: {fileID: 899791409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &288998005
@@ -465,8 +464,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.19}
-  m_Radius: 0.44
+  m_Offset: {x: 0, y: -0.47}
+  m_Radius: 0.7
 --- !u!114 &288998006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,6 +480,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftBeak: {fileID: 1054939075}
   rightBeak: {fileID: 269182459}
+  carryAnchor: {fileID: 363580570}
+  neck: {fileID: 37179986}
+  cancelIfTargetLeavesTrigger: 1
+  captureGrace: 1
+--- !u!1 &363580569
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 363580570}
+  m_Layer: 0
+  m_Name: CaptureAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &363580570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 363580569}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.55, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 288998004}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &595137625
 GameObject:
   m_ObjectHideFlags: 0
@@ -987,10 +1021,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7998320b49f9b874a87fc7901e4af637, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  side: 0
   closeSpeed: 50
   maxCloseAngle: 0
-  IsGrabStart: 0
 --- !u!1 &1285115087
 GameObject:
   m_ObjectHideFlags: 0

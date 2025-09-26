@@ -13,16 +13,6 @@ public class BirdController : MonoBehaviour
 
     private Prey prey;
 
-    private void OnEnable()
-    {
-        grabber.OnGrabbed += HandleGrabbed;
-    }
-
-    private void OnDisable()
-    {
-        grabber.OnGrabbed -= HandleGrabbed;
-    }
-
     private void HandleGrabbed(Prey prey)
     {
         Debug.Log(" Àû °¨Áö");
