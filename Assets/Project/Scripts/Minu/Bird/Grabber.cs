@@ -20,6 +20,7 @@ public class Grabber : MonoBehaviour
     private Prey target;              // 트리거 안의 현재 타깃 후보
     private Prey capturedPrey;
     private bool isAttempting;        // 스페이스로 ‘잡기 시도’ 중인지
+    public bool IsAttempting => isAttempting;
 
     // 폴링용
     private Collider2D leftCol, rightCol;
@@ -52,8 +53,7 @@ public class Grabber : MonoBehaviour
             firstTouchTime = 0f;
 
             leftBeak.StartGrab();
-            rightBeak.StartGrab();
-            // Debug.Log("Grab attempt started.");
+            rightBeak.StartGrab();          
         }
 
         // 2) 시도 중일 때만 접촉 폴링

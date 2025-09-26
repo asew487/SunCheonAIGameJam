@@ -13,9 +13,18 @@ public class BirdController : MonoBehaviour
 
     private Prey prey;
 
-    private void HandleGrabbed(Prey prey)
+    private void Update()
     {
-        Debug.Log(" Àû °¨Áö");
-        stretcher.StretchOver();
+        if (grabber.IsAttempting)
+        {
+            stretcher.CanMove = false;
+            mover.CanMove = false;
+        }
+        else
+        {
+            stretcher.CanMove = true;
+            mover.CanMove = true;
+        }
+        
     }
 }
