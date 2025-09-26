@@ -395,7 +395,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   closeSpeed: 50
-  maxCloseAngle: 0
 --- !u!1 &288998003
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,8 +463,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.47}
-  m_Radius: 0.7
+  m_Offset: {x: 0, y: -0.65}
+  m_Radius: 0.8
 --- !u!114 &288998006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -483,7 +482,7 @@ MonoBehaviour:
   carryAnchor: {fileID: 363580570}
   neck: {fileID: 37179986}
   cancelIfTargetLeavesTrigger: 1
-  captureGrace: 1
+  captureGrace: 2
 --- !u!1 &363580569
 GameObject:
   m_ObjectHideFlags: 0
@@ -1022,7 +1021,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   closeSpeed: 50
-  maxCloseAngle: 0
 --- !u!1 &1285115087
 GameObject:
   m_ObjectHideFlags: 0

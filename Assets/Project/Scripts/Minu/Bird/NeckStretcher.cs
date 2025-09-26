@@ -17,6 +17,8 @@ public class NeckStretcher : MonoBehaviour
         set => stretchSpeed = value;
     }
     public bool IsStretchStart { get; set; }
+    public bool CanMove { get; set; }
+
 
     private float curLen;           // 현재 목 길이
     private float verticalInput;
@@ -50,6 +52,8 @@ public class NeckStretcher : MonoBehaviour
 
     private void InputNeckStretch()
     {
+        if (!CanMove) return;
+
         verticalInput = -Input.GetAxis("Vertical");
 
         if (verticalInput > 0f)
