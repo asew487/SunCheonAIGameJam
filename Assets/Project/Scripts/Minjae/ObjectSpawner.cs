@@ -7,39 +7,37 @@ public class ObjectSpawner : MonoBehaviour
     [System.Serializable]
     public struct TieredPrefab
     {
-        public GameObject prefab; // µî±Şº° ÇÁ¸®ÆÕ
-        public float probability; // ±âº» ÃâÇö È®·ü (0~1) - ÀÌÁ¦ »ç¿ëµÇÁö ¾ÊÀ½ (¿µ¿ªº° ÇÏµåÄÚµù ºñÀ² »ç¿ë)
+        public GameObject prefab; // ï¿½ï¿½Şºï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        public float probability; // ï¿½âº» ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½ (0~1) - ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ïµï¿½ï¿½Úµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½)
     }
 
     [Header("Spawn Settings")]
-    public TieredPrefab[] tieredPrefabs; // µî±Şº° ÇÁ¸®ÆÕ°ú È®·ü ¹è¿­
-    public Transform mapTransform; // ¸ÊÀÇ Transform (Áß¾Ó À§Ä¡)
-    public float minDistance = 10f; // ¿ÀºêÁ§Æ® °£ ÃÖ¼Ò °Å¸®
-    public float mapWidth = 1000f; // ¸Ê °¡·Î ¹üÀ§
-    public float mapHeight = 1000f; // ¸Ê ¼¼·Î ¹üÀ§
-    [SerializeField, Range(1, 100)] private int spawnCount = 10; // Inspector¿¡¼­ ¼³Á¤ÇÒ ¿ÀºêÁ§Æ® ¼ö
-    public int maxAttempts = 30; // ÃÖ´ë ½Ãµµ È½¼ö (Halton ½Ãµµ Á¦ÇÑ)
-    public float upperRegionRatio = 0.5f; // »ó´Ü ¿µ¿ª ºñÀ² (¿¹: »ó´Ü 50%)
-    public float middleAreaHeight;
+    public TieredPrefab[] tieredPrefabs; // í‹°ì–´ë³„ í”„ë¦¬íŒ¹ê³¼ í™•ë¥  ë°°ì—´
+    public Transform mapTransform; // ë§µì˜ Transform (ì¤‘ì‹¬ ìœ„ì¹˜)
+    public float minDistance = 10f; // ì˜¤ë¸Œì íŠ¸ ê°„ ìµœì†Œ ê±°ë¦¬
+    public float mapWidth = 1000f; // ë§µ ì „ì²´ ë„ˆë¹„
+    public float mapHeight = 1000f; // ë§µ ì „ì²´ ë†’ì´
+    [SerializeField, Range(1, 100)] private int spawnCount = 10; // Inspectorì—ì„œ ì¡°ì ˆí•  ì˜¤ë¸Œì íŠ¸ ìˆ˜
+    public int maxAttempts = 30; // ìµœëŒ€ ì‹œë„ íšŸìˆ˜ (Halton ì‹œë„ ì œí•œ)
 
-    private Dictionary<Vector2, GameObject> spawnedObjects = new Dictionary<Vector2, GameObject>(); // À§Ä¡¿Í ¿ÀºêÁ§Æ® ¸ÅÇÎ
-    private System.Random rng; // Àü¿ª RNG
-    private int mapStage;
+    private Dictionary<Vector2, GameObject> spawnedObjects = new Dictionary<Vector2, GameObject>(); // ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
+    private System.Random rng; // ï¿½ï¿½ï¿½ï¿½ RNG
 
     void Awake()
     {
-        NormalizeProbabilities(); // È®·ü Á¤±ÔÈ­
-        rng = new System.Random(); // RNG ÃÊ±âÈ­
+        NormalizeProbabilities(); // È®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½È­
+        rng = new System.Random(); // RNG ï¿½Ê±ï¿½È­
     }
 
     void Start()
     {
+        mapTransform = this.transform;
         if (mapTransform == null)
         {
             Debug.LogError("Map Transform is not assigned!");
             return;
         }
-        //GenerateMap(); // ÁÖ¼® À¯Áö
+        GenerateMap(mapTransform);
     }
 
     void NormalizeProbabilities()
@@ -60,49 +58,35 @@ public class ObjectSpawner : MonoBehaviour
         }
     }
 
-    public void GenerateMap(Transform mapTransform, int stage)
+    public void GenerateMap(Transform mapTransform)
     {
-        spawnedObjects.Clear(); // [Ãß°¡] ¸Å È£Ãâ ½Ã ÀÌÀü ¸Ê µ¥ÀÌÅÍ Áö¿ò
+        spawnedObjects.Clear(); // ë§µ í˜¸ì¶œ ì‹œ ê¸°ì¡´ ë§µ ì˜¤ë¸Œì íŠ¸ ì œê±°
 
-        this.mapTransform = mapTransform; // ÇÊµå ÇÒ´ç (OnDrawGizmos¿ë)
-        mapStage = stage;
+        this.mapTransform = mapTransform; // í•„ë“œ í• ë‹¹ (OnDrawGizmosìš©)
 
-        // ¸Ê Áß¾Ó(position)À» ±âÁØÀ¸·Î ¹üÀ§ ¼³Á¤
+        // ë§µ ì¤‘ì‹¬(position)ì„ ê¸°ì¤€ìœ¼ë¡œ ë²”ìœ„ ê³„ì‚°
         float startX = mapTransform.position.x - mapWidth / 2f;
         float startY = mapTransform.position.y - mapHeight / 2f;
         float endX = mapTransform.position.x + mapWidth / 2f;
         float endY = mapTransform.position.y + mapHeight / 2f;
 
-        // µğ¹ö±ë: »ı¼º ¹üÀ§ Ãâ·Â
+        // ë””ë²„ê¹…: ë²”ìœ„ ì •ë³´ ì¶œë ¥
         Debug.Log($"Map range: x={startX}~{endX}, y={startY}~{endY}");
 
-        // »ó´Ü°ú ÇÏ´Ü ¿µ¿ª ³ôÀÌ °è»ê
-        float boundaryY = (startY + mapHeight * upperRegionRatio) - 0.1f;
-        float lowerHeight = mapHeight * upperRegionRatio;
-        float upperHeight = mapHeight * (1f - upperRegionRatio);
+        // ì „ì²´ ë§µì—ì„œ í¬ì¸íŠ¸ ìƒì„±
+        List<Vector2> allPoints = GeneratePoints(startX, startY, endX, endY, mapWidth, mapHeight, spawnCount);
 
-        // »ó´Ü°ú ÇÏ´Ü ½ºÆù °³¼ö ¼³Á¤ (±Õµî ºĞ¹è, È¦¼öÀÏ °æ¿ì »ó´Ü¿¡ ÇÏ³ª ´õ)
-        int upperSpawnCount = spawnCount / 2;
-        int lowerSpawnCount = spawnCount - upperSpawnCount;
-
-        // »ó´Ü Æ÷ÀÎÆ® »ı¼º (upper area: boundaryY ~ endY)
-        List<Vector2> upperPoints = GeneratePoints(startX, boundaryY + (middleAreaHeight / 2), endX, endY, mapWidth, upperHeight, upperSpawnCount);
-
-        // ÇÏ´Ü Æ÷ÀÎÆ® »ı¼º (lower area: startY ~ boundaryY)
-        List<Vector2> lowerPoints = GeneratePoints(startX, startY, endX, boundaryY - (middleAreaHeight / 2), mapWidth, lowerHeight, lowerSpawnCount);
-
-        // »ó´Ü/ÇÏ´Ü ºñÀ² °è»ê ¹× Tier ÇÒ´ç
-        SpawnWithRatio(upperPoints, true, startY, endY); // »ó´Ü
-        SpawnWithRatio(lowerPoints, false, startY, endY); // ÇÏ´Ü
+        // ì „ì²´ ì˜ì—­ì—ì„œ Tier í• ë‹¹
+        SpawnWithRatio(allPoints, startY, endY);
 
         Debug.Log($"Total spawned objects: {spawnedObjects.Count}");
     }
 
-    // Halton Sequence¸¦ »ç¿ëÇÑ Æ÷ÀÎÆ® »ı¼º ¸Ş¼­µå (Æ¯Á¤ ¿µ¿ª¿¡ ´ëÇØ)
+    // Halton Sequenceï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½Ş¼ï¿½ï¿½ï¿½ (Æ¯ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
     private List<Vector2> GeneratePoints(float startX, float startY, float endX, float endY, float width, float height, int targetCount)
     {
         List<Vector2> points = new List<Vector2>();
-        int offset = rng.Next(1000); // ·£´ı offsetÀ¸·Î ÆĞÅÏ º¯Çü
+        int offset = rng.Next(1000); // ï¿½ï¿½ï¿½ï¿½ offsetï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         int attempts = 0;
         int index = 1 + offset;
 
@@ -112,7 +96,7 @@ public class ObjectSpawner : MonoBehaviour
             float v = HaltonSequence(index, 3); // Y: base 3
             Vector2 point = new Vector2(startX + u * width, startY + v * height);
 
-            // ¹üÀ§ ³» È®ÀÎ (ÇÊ¿ä ¾øÁö¸¸ ¾ÈÀüÇÏ°Ô)
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È®ï¿½ï¿½ (ï¿½Ê¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½)
             if (point.x >= startX && point.x < endX && point.y >= startY && point.y < endY)
             {
                 bool overlaps = false;
@@ -128,7 +112,7 @@ public class ObjectSpawner : MonoBehaviour
                 if (!overlaps)
                 {
                     points.Add(point);
-                    spawnedObjects.Add(point, null); // ÀÚ¸® ¿¹¾à (½ÇÁ¦ ½ºÆùÀº ³ªÁß¿¡, overlaps Ã¼Å©¿ë)
+                    spawnedObjects.Add(point, null); // ï¿½Ú¸ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ß¿ï¿½, overlaps Ã¼Å©ï¿½ï¿½)
                 }
             }
 
@@ -139,95 +123,67 @@ public class ObjectSpawner : MonoBehaviour
         return points;
     }
 
-    // ºñÀ²Àû Tier ÇÒ´ç ¹× ½ºÆù ¸Ş¼­µå
-    private void SpawnWithRatio(List<Vector2> groupPoints, bool isUpper, float startY, float endY)
+    // ì„ íƒëœ Tier í• ë‹¹ ë° ìŠ¤í° ë©”ì†Œë“œ
+    private void SpawnWithRatio(List<Vector2> groupPoints, float startY, float endY)
     {
         if (groupPoints.Count == 0) return;
 
-        float[] probs = null;
-
-        switch (mapStage)
+        // Tier ê°œìˆ˜ ê³„ì‚°
+        int[] mobCounts = new int[tieredPrefabs.Length];
+        for (int i = 0; i < tieredPrefabs.Length; i++)
         {
-            case 0:
-                probs = isUpper
-            ? new float[] { 0.6f, 0.4f, 0f, 0f, 0f } // »ó´Ü
-            : new float[] { 0.5f, 0.4f, 0.1f, 0f, 0f }; // ÇÏ´Ü
-                break;
-            case 1:
-                probs = isUpper
-            ? new float[] { 0, 0.6f, 0.4f, 0f, 0f } // »ó´Ü
-            : new float[] { 0, 0.5f, 0.4f, 0.1f, 0f }; // ÇÏ´Ü
-                break;
-            case 2:
-                probs = isUpper
-            ? new float[] { 0, 0, 0.6f, 0.4f, 0f } // »ó´Ü
-            : new float[] { 0, 0, 0.5f, 0.4f, 0.1f }; // ÇÏ´Ü
-                break;
-            case 3:
-                probs = isUpper
-            ? new float[] { 0, 0, 0.5f, 0.4f, 0.1f } // »ó´Ü
-            : new float[] { 0, 0, 0.5f, 0.4f, 0.1f }; // ÇÏ´Ü
-                break;
+            mobCounts[i] = Mathf.RoundToInt(tieredPrefabs[i].probability * groupPoints.Count);
         }
 
-
-        // Tier ¼ö·® °è»ê
-        int[] tierCounts = new int[probs.Length];
-        for (int i = 0; i < probs.Length; i++)
-        {
-            tierCounts[i] = Mathf.RoundToInt(probs[i] * groupPoints.Count);
-        }
-
-        // ÇÕ°è Á¶Á¤ (¿ÀÂ÷ ÃÖ¼ÒÈ­)
+        // ì´í•© ë³´ì • (ë°˜ì˜¬ë¦¼ ìµœì†Œí™”)
         int total = 0;
-        for (int i = 0; i < tierCounts.Length; i++) total += tierCounts[i];
+        for (int i = 0; i < mobCounts.Length; i++) total += mobCounts[i];
         while (total != groupPoints.Count)
         {
             if (total < groupPoints.Count)
             {
-                // °¡Àå Å« prob Tier¿¡ +1
+                // ê°€ì¥ í° prob Tierì— +1
                 int maxIdx = 0;
-                for (int i = 1; i < probs.Length; i++)
-                    if (probs[i] > probs[maxIdx]) maxIdx = i;
-                tierCounts[maxIdx]++;
+                for (int i = 1; i < tieredPrefabs.Length; i++)
+                    if (tieredPrefabs[i].probability > tieredPrefabs[maxIdx].probability) maxIdx = i;
+                mobCounts[maxIdx]++;
                 total++;
             }
             else if (total > groupPoints.Count)
             {
-                // °¡Àå ÀÛÀº prob Tier¿¡ -1 (0 ÀÌ»ó À¯Áö)
+                // ê°€ì¥ ì‘ì€ prob Tierì— -1 (0 ì´ìƒ ìœ ì§€)
                 int minIdx = 0;
-                for (int i = 1; i < probs.Length; i++)
-                    if (probs[i] < probs[minIdx]) minIdx = i;
-                if (tierCounts[minIdx] > 0)
+                for (int i = 1; i < tieredPrefabs.Length; i++)
+                    if (tieredPrefabs[i].probability < tieredPrefabs[minIdx].probability) minIdx = i;
+                if (mobCounts[minIdx] > 0)
                 {
-                    tierCounts[minIdx]--;
+                    mobCounts[minIdx]--;
                     total--;
                 }
             }
         }
 
-        // points ¼ÅÇÃ (·£´ı À§Ä¡ ÇÒ´ç)
-        Shuffle(groupPoints);
+        // Y ì¢Œí‘œ ê¸°ì¤€ìœ¼ë¡œ ì •ë ¬ (ë‚®ì€ Yê°’ë¶€í„° - ì•„ë˜ìª½ë¶€í„°)
+        groupPoints.Sort((a, b) => a.y.CompareTo(b.y));
 
-        // Tier ÇÒ´ç ¹× ½ºÆù
         int pos = 0;
-        for (int tier = 0; tier < tierCounts.Length; tier++)
+        // ì¸ë±ìŠ¤ê°€ í´ìˆ˜ë¡ ì•„ë˜ìª½(ë‚®ì€ Yê°’)ì— ìŠ¤í°ë˜ë„ë¡ ì—­ìˆœìœ¼ë¡œ í• ë‹¹
+        for (int tier = tieredPrefabs.Length - 1; tier >= 0; tier--)
         {
-            for (int c = 0; c < tierCounts[tier]; c++)
+            for (int c = 0; c < mobCounts[tier]; c++)
             {
                 Vector2 point = groupPoints[pos];
                 GameObject prefab = tieredPrefabs[tier].prefab;
                 Vector3 spawnPos = new Vector3(point.x, point.y, 0);
                 GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity);
-                spawnedObjects[point] = obj; // ½ÇÁ¦ ¿ÀºêÁ§Æ® ÇÒ´ç (¿¹¾àµÈ ÀÚ¸®)
-                int tierIndex = tier + 1;
-                Debug.Log($"Spawned Tier {tierIndex} at {spawnPos}");
+                spawnedObjects[point] = obj;
+                obj.transform.SetParent(this.transform);
                 pos++;
             }
         }
     }
 
-    // Fisher-Yates Shuffle (·£´ı¼º À¯Áö)
+    // Fisher-Yates Shuffle (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
     private void Shuffle(List<Vector2> list)
     {
         int n = list.Count;
@@ -259,21 +215,11 @@ public class ObjectSpawner : MonoBehaviour
     {
         if (mapTransform == null) return;
 
-        // ¸Ê °æ°è ½Ã°¢È­
+        // ë§µ ê²½ê³„ ì‹œê°í™”
         Gizmos.color = Color.blue;
         Gizmos.DrawWireCube(mapTransform.position, new Vector3(mapWidth, mapHeight, 0));
 
-        // »ó´Ü/ÇÏ´Ü °æ°è¼±
-        Gizmos.color = Color.green;
-        float boundaryY = mapTransform.position.y - mapHeight / 2f + mapHeight * upperRegionRatio;
-        Gizmos.DrawLine(
-            new Vector3(mapTransform.position.x - mapWidth / 2f, boundaryY - (middleAreaHeight / 2), 0),
-            new Vector3(mapTransform.position.x + mapWidth / 2f, boundaryY - (middleAreaHeight / 2), 0));
-        Gizmos.DrawLine(
-            new Vector3(mapTransform.position.x - mapWidth / 2f, boundaryY + (middleAreaHeight / 2), 0),
-            new Vector3(mapTransform.position.x + mapWidth / 2f, boundaryY + (middleAreaHeight / 2), 0));
-
-        // ¿ÀºêÁ§Æ® À§Ä¡ ½Ã°¢È­
+        // ì˜¤ë¸Œì íŠ¸ ìœ„ì¹˜ ì‹œê°í™”
         Gizmos.color = Color.red;
         foreach (Vector2 pos in spawnedObjects.Keys)
             Gizmos.DrawWireSphere(new Vector3(pos.x, pos.y, 0), 0.5f);
