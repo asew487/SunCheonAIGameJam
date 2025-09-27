@@ -4,22 +4,22 @@ using UnityEngine;
 public class FadeController : MonoBehaviour
 {
     [SerializeField] Material material;
-
+    [SerializeField] float fadeDuration = 3f;
     void Start()
     {
         material.SetFloat("_Radius", 1f);
     }
 
-    public void StartFadeIn(float duration)
+    public void StartFadeIn()
     {
-        StopCoroutine(FadeIn(duration));
-        StartCoroutine(FadeIn(duration));
+        StopCoroutine(FadeIn(fadeDuration));
+        StartCoroutine(FadeIn(fadeDuration));
     }
 
-    public void StartFadeOut(float duration)
+    public void StartFadeOut()
     {
-        StopCoroutine(FadeOut(duration));
-        StartCoroutine(FadeOut(duration));
+        StopCoroutine(FadeOut(fadeDuration));
+        StartCoroutine(FadeOut(fadeDuration));
     }
 
     private IEnumerator FadeIn(float duration)
@@ -51,6 +51,11 @@ public class FadeController : MonoBehaviour
 
             material.SetFloat("_Radius", t);
             yield return null;
+        }
+
+        if (GameManagers.Instance.isGameOver)
+        {
+            UIManager.Instance.ShowGameOverPanel();
         }
 
         yield break;
