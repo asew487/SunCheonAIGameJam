@@ -41,6 +41,10 @@ public class UIManager : Singleton<UIManager>
     public FadeController fade;
     public GameObject GameOverPanel;
     public TextMeshProUGUI scoreText;
+    public Image birdImage;
+    public Sprite hungryBirdSprite;
+    public Sprite fullBirdSprite;
+    public float fullKcal;
 
     [Header(" ----- Prey ���� �г� -----")]
     public GameObject PreyDataPanel;
@@ -120,8 +124,12 @@ public class UIManager : Singleton<UIManager>
 
     public void ShowGameOverPanel()
     {
+        if (GameOverPanel == null) { return; }
+
         GameOverPanel.SetActive(true);
-        scoreText.text = GameManagers.Instance.Kcal.ToString();
+        float kcal = GameManagers.Instance.Kcal;
+        scoreText.text = kcal.ToString();
+        birdImage.sprite = kcal >= fullKcal ? fullBirdSprite : hungryBirdSprite;
     }
 
     public void OnClickMainBtn()

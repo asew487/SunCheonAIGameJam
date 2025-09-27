@@ -26,16 +26,20 @@ MonoBehaviour:
     - {fileID: 6796875896842615139, guid: cd8d15789ea9292439e6b2718bf7afc5, type: 3}
     - {fileID: 6796875896842615139, guid: 7de739e38b07f0a4080a147ae80d6d83, type: 3}
     - {fileID: 6796875896842615139, guid: 65edb23a6cb339c4f9608eacc99ae2bc, type: 3}
+    - {fileID: 6796875896842615139, guid: f0c89e5f5c79ae341bb09cec502e252b, type: 3}
   - tier: 2
     prefabs:
     - {fileID: 6796875896842615139, guid: 58358205c6b3f064c9f5fbd7cc9c25eb, type: 3}
     - {fileID: 6796875896842615139, guid: 55b6544e6f03d1e4f8e2e14e0c9e30aa, type: 3}
     - {fileID: 6796875896842615139, guid: 2b6aae7e8437e784a91eabef67abf9b7, type: 3}
+    - {fileID: 6796875896842615139, guid: 40b0c8ae2cc8e6f48a7bb6dd52fee741, type: 3}
+    - {fileID: 6796875896842615139, guid: f1742056bcede05449f20331dc18d34f, type: 3}
   - tier: 3
     prefabs:
     - {fileID: 6796875896842615139, guid: 16b2aa7846afef746afeab5b37bde7dc, type: 3}
     - {fileID: 6796875896842615139, guid: 87b415d0a909bee4c9726385960ca906, type: 3}
     - {fileID: 6796875896842615139, guid: 512f9e064295f684ab8aa06b27b55e51, type: 3}
+    - {fileID: 6796875896842615139, guid: ac453be2577ac3841a11f0bea8831239, type: 3}
   - tier: 4
     prefabs:
     - {fileID: 6796875896842615139, guid: 8c913d62419835f44948115d53ec9017, type: 3}
