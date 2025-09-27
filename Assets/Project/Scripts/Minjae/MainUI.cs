@@ -46,7 +46,7 @@ public class MainUI : MonoBehaviour
 
     private IEnumerator LoadScene()
     {
-        fadeCtrl.StartFadeOut(fadeTime);
+        fadeCtrl.StartFadeOutScene();
 
         yield return new WaitForSeconds(fadeTime);
 

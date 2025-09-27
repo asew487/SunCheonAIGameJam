@@ -22,6 +22,11 @@ public class FadeController : MonoBehaviour
         StartCoroutine(FadeOut(fadeDuration));
     }
 
+    public void StartFadeOutScene()
+    {
+        StartCoroutine(FadeOutScene(fadeDuration));
+    }
+
     private IEnumerator FadeIn(float duration)
     {
         float elapsed = 0f;
@@ -30,6 +35,23 @@ public class FadeController : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+
+            material.SetFloat("_Radius", t);
+            yield return null;
+        }
+
+        yield break;
+    }
+
+    private IEnumerator FadeOutScene(float duration)
+    {
+        float elapsed = duration;
+        material.SetFloat("_Radius", elapsed);
+
+        while (elapsed > 0)
+        {
+            elapsed -= Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
             material.SetFloat("_Radius", t);

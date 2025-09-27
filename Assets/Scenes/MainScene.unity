@@ -1110,6 +1110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   material: {fileID: 2100000, guid: 2930c2e0c80ca8642af8d3d2e4dd8819, type: 2}
+  fadeDuration: 0.3
 --- !u!1 &755064491
 GameObject:
   m_ObjectHideFlags: 0
@@ -2660,7 +2661,7 @@ MonoBehaviour:
   startBtn: {fileID: 919902301}
   settingBtn: {fileID: 940422599}
   exitGameBtn: {fileID: 167237776}
-  fadeTime: 0.2
+  fadeTime: 0.3
 --- !u!1 &1974772273
 GameObject:
   m_ObjectHideFlags: 0
