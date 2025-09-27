@@ -9,10 +9,8 @@ public class PreyData : ScriptableObject
     public string preyName;
     [TextArea(2, 5), OverrideLabel("해양생물 설명")]
     public string preyDescription;
-    [OverrideLabel("해양생물 포획 이미지(UI)")]
-    public Sprite capturedSprite;
-    [OverrideLabel("해양생물 씬 이미지(World)")]
-    public Sprite worldSprite;
+    [OverrideLabel("해양생물 이미지")]
+    public Sprite preySprite;
     [Min(0f), OverrideLabel("해양생물 칼로리")]
     public int preyCalorie;
     [Min(0f), OverrideLabel("해양생물 무게")]

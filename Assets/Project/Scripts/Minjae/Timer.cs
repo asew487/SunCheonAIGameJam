@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,5 +37,13 @@ public class Timer : MonoBehaviour
         // 마지막 보정 (정확히 -360도)
         minuteHand.localRotation = Quaternion.Euler(0, 0, 360f);
         Debug.Log("Timer End");
+
+        NotifyGameOver();
+    }
+
+    private void NotifyGameOver()
+    {
+        GameManagers.Instance.isGameOver = true;
+        UIManager.Instance.fade.StartFadeOut();
     }
 }
