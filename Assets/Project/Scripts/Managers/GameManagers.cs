@@ -18,7 +18,7 @@ public class GameManagers : Singleton<GameManagers>
         {
             kcal = value;
             UIManager.Instance.UpdateKcalText();
-         }
+        }
     }
     protected override void OnAwake()
     {
@@ -48,6 +48,11 @@ public class GameManagers : Singleton<GameManagers>
             Kcal = Mathf.Max(0, Kcal - 100);
             Invoke(nameof(CrainStart), 0.3f);
         }
+
+        if (GetBreathTimePercent() <= 0.3f)
+        {
+            VignetteEffect(true);
+        }
     }
 
     [ContextMenu("CrainStart")]
@@ -56,6 +61,7 @@ public class GameManagers : Singleton<GameManagers>
         isCrain = true;
         Crain.Instance.ChangeToCrain();
         UIManager.Instance.ShowMeter();
+        CameraManager.Instance.SetConfinement(true);
     }
 
     public void CrainEnd()
@@ -66,9 +72,37 @@ public class GameManagers : Singleton<GameManagers>
         UIManager.Instance.HideMeter();
         breathTime = Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount;
 
-        if(capturedPreyData != null)
+        if (capturedPreyData != null)
         {
             UIManager.Instance.ShowPreyData(capturedPreyData);
+        }
+        CameraManager.Instance.SetConfinement(false);
+        VignetteEffect(false);
+    }
+
+    public float GetBreathTimePercent()
+    {
+        return breathTime / (Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount);
+    }
+
+    bool isVignette = false;
+    void VignetteEffect(bool on)
+    {
+        if (on)
+        {
+            if (!isVignette)
+            {
+                isVignette = true;
+                CameraManager.Instance.VignetteIn(1);
+            }
+        }
+        else
+        {
+            if (isVignette)
+            {
+                isVignette = false;
+                CameraManager.Instance.VignetteOut(1);
+            }
         }
     }
 }

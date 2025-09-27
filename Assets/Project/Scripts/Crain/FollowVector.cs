@@ -8,7 +8,7 @@ public class FollowVector : MonoBehaviour
     public bool followY = true;
     public bool followZ = true;
 
-    private void Start()
+    private void Awake()
     {
         offset = transform.position - target.position;
     }

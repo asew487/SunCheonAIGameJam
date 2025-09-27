@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CrainController : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class CrainController : MonoBehaviour
     CompositeCollider2D collider2D;
     SpriteRenderer spriteRenderer;
     public GameObject beak;
+
+    public Sprite[] images = new Sprite[2];
 
     void Awake()
     {
@@ -82,6 +85,15 @@ public class CrainController : MonoBehaviour
             {
                 rb.linearVelocityY = 0;
             }
+        }
+
+        if (GameManagers.Instance.GetBreathTimePercent() <= 0.3f)
+        {
+            spriteRenderer.sprite = images[1];
+        }
+        else
+        {
+            spriteRenderer.sprite = images[0];
         }
     }
 

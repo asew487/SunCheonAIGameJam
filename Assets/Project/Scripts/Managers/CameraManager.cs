@@ -1,14 +1,19 @@
 using Jo1;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class CameraManager : Singleton<CameraManager>
 {
     CinemachineCamera cinemachineCamera;
+    CinemachineConfiner2D cinemachineConfiner;
+    public Volume vignetteVolume;
 
     protected override void OnAwake()
     {
         cinemachineCamera = GetComponent<CinemachineCamera>();
+        cinemachineConfiner = GetComponent<CinemachineConfiner2D>();
     }
 
     public void SetFollow(Transform target)
@@ -17,5 +22,39 @@ public class CameraManager : Singleton<CameraManager>
         {
             cinemachineCamera.Follow = target;
         }
+    }
+
+    public void SetConfinement(bool active)
+    {
+        if (cinemachineConfiner != null)
+        {
+            cinemachineConfiner.enabled = active;
+        }
+    }
+
+    public void VignetteIn(float duration)
+    {
+        StartCoroutine(VignetteIntensityRoutine(0f, 1f, duration));
+    }
+
+    public void VignetteOut(float duration)
+    {
+        StartCoroutine(VignetteIntensityRoutine(1f, 0f, duration));
+    }
+
+    private System.Collections.IEnumerator VignetteIntensityRoutine(float from, float to, float duration)
+    {
+        if (vignetteVolume == null || !vignetteVolume.profile.TryGet<Vignette>(out var vignette))
+            yield break;
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            float t = elapsed / duration;
+            vignetteVolume.weight = Mathf.Lerp(from, to, t);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        vignetteVolume.weight = to;
     }
 }
