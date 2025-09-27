@@ -1,0 +1,249 @@
+fileFormatVersion: 2
+guid: 23fc583f1588b8e4e92b86d50a91c9be
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 800258986625629308
+    second: mud_droplets_atlas_3x1_512pad32_0
+  - first:
+      213: 8388704699713067573
+    second: mud_droplets_atlas_3x1_512pad32_1
+  - first:
+      213: -8261287153087626284
+    second: mud_droplets_atlas_3x1_512pad32_2
+  - first:
+      213: 3637106444961951380
+    second: mud_droplets_atlas_3x1_512pad32_3
+  - first:
+      213: 744621274829451195
+    second: mud_droplets_atlas_3x1_512pad32_4
+  - first:
+      213: 4969459734431770176
+    second: mud_droplets_atlas_3x1_512pad32_5
+  - first:
+      213: -2103713041348402270
+    second: mud_droplets_atlas_3x1_512pad32_6
+  - first:
+      213: 8435793734278965868
+    second: mud_droplets_atlas_3x1_512pad32_7
+  - first:
+      213: -3158575384237565214
+    second: mud_droplets_atlas_3x1_512pad32_8
+  - first:
+      213: 1449505435797852695
+    second: mud_droplets_atlas_3x1_512pad32_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mud_droplets_atlas_3x1_512pad32_0
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 231
+        width: 121
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c7222fe471b1b00800000000000000
+      internalID: 800258986625629308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mud_droplets_atlas_3x1_512pad32_1
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 205
+        width: 130
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a1c08aa7aaa6470800000000000000
+      internalID: 8388704699713067573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mud_droplets_atlas_3x1_512pad32_6
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 219
+        width: 128
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a36215822c1ec2e0800000000000000
+      internalID: -2103713041348402270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2e04012d74ddee04782c373a113b45b6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mud_droplets_atlas_3x1_512pad32_0: 800258986625629308
+      mud_droplets_atlas_3x1_512pad32_1: 8388704699713067573
+      mud_droplets_atlas_3x1_512pad32_2: -8261287153087626284
+      mud_droplets_atlas_3x1_512pad32_3: 3637106444961951380
+      mud_droplets_atlas_3x1_512pad32_4: 744621274829451195
+      mud_droplets_atlas_3x1_512pad32_5: 4969459734431770176
+      mud_droplets_atlas_3x1_512pad32_6: -2103713041348402270
+      mud_droplets_atlas_3x1_512pad32_7: 8435793734278965868
+      mud_droplets_atlas_3x1_512pad32_8: -3158575384237565214
+      mud_droplets_atlas_3x1_512pad32_9: 1449505435797852695
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
