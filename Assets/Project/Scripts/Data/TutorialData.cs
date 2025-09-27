@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum ETutorialType { Stretch, Cal, Upgrade, Breath, GameOver}
+public enum ETutorialType { None,Stretch, Cal, Upgrade, Breath, GameOver}
 [CreateAssetMenu(fileName = "TutorialData", menuName = "Scriptable Objects/TutorialData")]
 public class TutorialData : ScriptableObject
 {
@@ -9,4 +9,8 @@ public class TutorialData : ScriptableObject
     public float waitTime = 1f;
     public bool isAutoProceed = false;
     public ETutorialType type;
+    public Sprite birdProfile;
+
+    public bool isHappy = false;
+    public bool isTwinkle = false;
 }

@@ -21,3 +21,6 @@ MonoBehaviour:
   waitTime: 1
   isAutoProceed: 0
   type: 0
+  birdProfile: {fileID: 21300000, guid: 250814e7501bc314ab87076abffd2073, type: 3}
+  isHappy: 1
+  isTwinkle: 0
