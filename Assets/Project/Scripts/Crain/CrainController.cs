@@ -8,13 +8,20 @@ public class CrainController : MonoBehaviour
     private Vector2 moveInput;
     private float initialYPosition;
     CompositeCollider2D collider2D;
+    SpriteRenderer spriteRenderer;
+    public GameObject beak;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        collider2D = GetComponent<CompositeCollider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
     void Start()
     {
         moveSpeed = Crain.Instance.birdData.speed;
         rb = GetComponent<Rigidbody2D>();
-        collider2D = GetComponent<CompositeCollider2D>();
+        
         if (rb == null)
         {
             rb = gameObject.AddComponent<Rigidbody2D>();
@@ -54,6 +61,11 @@ public class CrainController : MonoBehaviour
             moveInput.y = 0; // 위쪽 이동 차단
         }
 
+        if (!GameManagers.Instance.IsCrain)
+        {
+            moveInput.y = 0;
+        }
+
         // Rigidbody2D로 이동
         Vector2 velocity = moveInput.normalized * moveSpeed;
         rb.linearVelocity = velocity;
@@ -77,15 +89,30 @@ public class CrainController : MonoBehaviour
     {
         Vector3 targetPosition = new Vector3(transform.position.x, initialYPosition, transform.position.z);
         Vector2 direction = (targetPosition - transform.position).normalized;
-        rb.linearVelocity = direction * moveSpeed;
+        rb.linearVelocity = direction * Crain.Instance.birdData.power;
 
-        if (Vector3.Distance(transform.position, targetPosition) < 0.1f)
+        if (initialYPosition <= transform.position.y)
         {
             transform.position = targetPosition;
             rb.linearVelocity = Vector2.zero;
             Grap.Instance.ResetClawPositions();
+            GameManagers.Instance.CrainEnd();
         }
 
         collider2D.isTrigger = true; // 충돌 비활성화
+    }
+
+    public void Hide()
+    {
+        collider2D.isTrigger = true; // 충돌 비활성화
+        spriteRenderer.enabled = false; // 스프라이트 렌더러 비활성화
+        beak.SetActive(false); // 부리 비활성화
+    }
+
+    public void Show()
+    {
+        collider2D.isTrigger = false; // 충돌 활성화
+        spriteRenderer.enabled = true; // 스프라이트 렌더러 활성화
+        beak.SetActive(true); // 부리 활성화
     }
 }

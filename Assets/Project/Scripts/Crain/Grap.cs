@@ -95,15 +95,8 @@ public class Grap : Singleton<Grap>
             leftClawBlocked = false;
             rightClawBlocked = false;
 
-            // 현재 로컬 회전값 기준으로 초기값으로 복원
-            float leftCurrentAngle = leftClaw.localRotation.eulerAngles.z;
-            float rightCurrentAngle = rightClaw.localRotation.eulerAngles.z;
-
-            float leftNewAngle = Mathf.MoveTowardsAngle(leftCurrentAngle, leftClawInitialRotation, closeSpeed * Time.deltaTime);
-            float rightNewAngle = Mathf.MoveTowardsAngle(rightCurrentAngle, rightClawInitialRotation, closeSpeed * Time.deltaTime);
-
-            leftClaw.localRotation = Quaternion.Euler(0, 0, leftNewAngle);
-            rightClaw.localRotation = Quaternion.Euler(0, 0, rightNewAngle);
+            leftClaw.localRotation = Quaternion.Euler(0, 0, leftClawInitialRotation);
+            rightClaw.localRotation = Quaternion.Euler(0, 0, rightClawInitialRotation);
         }
     }
 
@@ -128,5 +121,12 @@ public class Grap : Singleton<Grap>
                 }
             }
         }
+    }
+
+    public void BreathOut()
+    {
+        isClosing = true;
+        leftClawBlocked = true;
+        rightClawBlocked = true;
     }
 }

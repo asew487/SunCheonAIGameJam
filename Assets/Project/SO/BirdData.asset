@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf46c30d80a85eb419b99c91946fa215, type: 3}
   m_Name: BirdData
   m_EditorClassIdentifier: 
-  power: 0
-  maxStamina: 0
-  speed: 0
-  kcal: 0
+  power: 30
+  maxStamina: 10
+  speed: 5
+  kcal: 500

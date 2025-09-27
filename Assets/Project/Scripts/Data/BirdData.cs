@@ -7,5 +7,5 @@ public class BirdData : ScriptableObject
     public int power;
     public float maxStamina;
     public float speed;
-    public float kcal;
+    public int kcal;
 }
