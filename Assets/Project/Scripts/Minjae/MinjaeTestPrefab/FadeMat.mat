@@ -47,7 +47,7 @@ Material:
     - _HeightScale: 0.32
     - _InnerRadius: 1
     - _OuterRadius: 1
-    - _Radius: 0
+    - _Radius: 1
     - _Softness: 0.5
     - _ZWrite: 0
     m_Colors:
