@@ -1,4 +1,5 @@
 using MyBox;
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PreyData", menuName = "Scriptable Objects/PreyData")]
@@ -14,4 +15,6 @@ public class PreyData : ScriptableObject
     public float preyCalorie;
     [Min(0f), OverrideLabel("해양생물 무게")]
     public float preyWeight;
+    [OverrideLabel("해양생물 티어")]
+    public ETier tier;
 }
