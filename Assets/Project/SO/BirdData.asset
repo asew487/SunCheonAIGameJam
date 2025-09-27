@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: BirdData
   m_EditorClassIdentifier: 
   power: 30
-  maxStamina: 10
-  speed: 3
+  maxStamina: 12
+  speed: 4
   kcal: 1000

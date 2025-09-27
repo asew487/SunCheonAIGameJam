@@ -22,6 +22,8 @@ public enum SFX
     SFX4_Close,
     SFX5_Warning,
     SFX6_Enter,
+    SFX7_Choking,
+    SFX8_Tada,
 
     Count
 }

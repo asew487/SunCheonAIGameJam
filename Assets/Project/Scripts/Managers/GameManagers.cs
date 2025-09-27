@@ -8,6 +8,7 @@ public class GameManagers : Singleton<GameManagers>
     bool isCrain = false;
     public bool IsCrain => isCrain;
     private int kcal = 0;
+    private bool isDrown = false;
 
     public PreyData capturedPreyData = null;
     public bool isGamePaused = false;
@@ -44,20 +45,22 @@ public class GameManagers : Singleton<GameManagers>
         if (isCrain && breathTime > 0)
             breathTime -= Time.deltaTime;
 
-        if (isCrain && breathTime <= 0)
+        if (isCrain && !isDrown && breathTime <= 0)
         {
+            isDrown = true;
             Grap.Instance.BreathOut();
             if (capturedPreyData != null)
             {
                 capturedPreyData = null;
             }
+            SoundManager.Instance.PlaySFX(SFX.SFX7_Choking);
         }
 
         UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f)));
 
         if (!isCrain && Input.GetKeyDown(KeyCode.Space))
         {
-            Kcal = Mathf.Max(0, Kcal - 100);
+            Kcal = Mathf.Max(0, Mathf.Max(50, Kcal - (int)(Kcal * 0.05f))); //5% 차감
             CrainAnimator.Instance.HeadDownAnimation();
             Invoke(nameof(CrainStart), 0.55f);
             Invoke(nameof(SoundEnter), 0.3f);
@@ -95,7 +98,12 @@ public class GameManagers : Singleton<GameManagers>
         Invoke(nameof(ShowPreyData), 0.6f);
         CameraManager.Instance.SetConfinement(false);
         VignetteEffect(false);
-        CrainAnimator.Instance.HeadUpAnimation();
+        if (capturedPreyData)
+        {
+            CrainAnimator.Instance.HeadUpAnimation();
+        }
+            
+        isDrown = false;
     }
 
     void ShowPreyData()
@@ -106,9 +114,9 @@ public class GameManagers : Singleton<GameManagers>
         }
     }
 
-    public float GetBreathTimePercent()
+    public float GetBreathTime()
     {
-        return breathTime / Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f);
+        return breathTime;
     }
 
     bool isVignette = false;

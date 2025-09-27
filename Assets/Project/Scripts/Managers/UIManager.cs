@@ -55,11 +55,11 @@ public class UIManager : Singleton<UIManager>
     // Ƽ�� UI ǥ�ÿ����� ����
     private static readonly Dictionary<ETier, string> tierNames = new()
 {
-    { ETier.FirstTier,  "<cw>티어1</cw>" },
-    { ETier.SecondTier, "<cw>티어2</cw>" },
-    { ETier.ThirdTier,  "<cw>티어3</cw>" },
-    { ETier.FourthTier, "<cw>티어4</cw>" },
-    { ETier.FifthTier,  "<cw>티어5</cw>" }
+    { ETier.FirstTier,  "<cw>★</cw>" },
+    { ETier.SecondTier, "<cw>★★</cw>" },
+    { ETier.ThirdTier,  "<cw>★★★</cw>" },
+    { ETier.FourthTier, "<cw>★★★★</cw>" },
+    { ETier.FifthTier,  "<cw>★★★★★</cw>" }
 };
 
     public void ShowMeter()
@@ -100,9 +100,11 @@ public class UIManager : Singleton<UIManager>
         preyDescriptionText.text = data.preyDescription;
         preyCalText.text = data.preyCalorie.ToString() + " Kcal";
         preyImage.sprite = data.preySprite;
+        preyImage.SetNativeSize();
         preyGlowEffect.material = glowEffectMat[(int)data.tier];
 
         GameManagers.Instance.Kcal += data.preyCalorie;
+        SoundManager.Instance.PlaySFX(SFX.SFX8_Tada);
     }
 
     public void PreyTierToText(ETier tier)

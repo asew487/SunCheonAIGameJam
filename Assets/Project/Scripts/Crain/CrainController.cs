@@ -103,7 +103,7 @@ public class CrainController : MonoBehaviour
             }
         }
 
-        if (GameManagers.Instance.GetBreathTimePercent() <= 0.3f)
+        if (GameManagers.Instance.GetBreathTime() <= 5f)
         {
             spriteRenderer.sprite = images[1];
         }
