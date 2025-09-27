@@ -19,6 +19,8 @@ public class Crain : Singleton<Crain>
 
     void Update()
     {
+        if (TutorialManager.Instance.isTutorial) return;
+
         if (!GameManagers.Instance.IsCrain)
         {
             int horizontalInput = (int)Input.GetAxisRaw("Horizontal");

@@ -37,6 +37,8 @@ public class CrainController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (TutorialManager.Instance.isTutorial) return;
+
         if (Grap.Instance.IsClosing)
         {
             if (Grap.Instance.AllClawBlocked)

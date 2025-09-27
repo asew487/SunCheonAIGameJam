@@ -34,6 +34,8 @@ public class GameManagers : Singleton<GameManagers>
 
     void Update()
     {
+        if (TutorialManager.Instance.isTutorial) return;
+
         if (isCrain && breathTime > 0)
             breathTime -= Time.deltaTime;
 
