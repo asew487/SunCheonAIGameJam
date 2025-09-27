@@ -31,6 +31,7 @@ public class UIManager : Singleton<UIManager>
     [Header(" ----- Fade In / Out -----")]
     public FadeController fade;
     public GameObject GameOverPanel;
+    public TextMeshProUGUI scoreText;
 
     [Header(" ----- Prey ���� �г� -----")]
     public GameObject PreyDataPanel;
@@ -103,6 +104,7 @@ public class UIManager : Singleton<UIManager>
     public void ShowGameOverPanel()
     {
         GameOverPanel.SetActive(true);
+        scoreText.text = GameManagers.Instance.Kcal.ToString();
     }
 
     public void OnClickMainBtn()
