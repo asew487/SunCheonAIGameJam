@@ -82,6 +82,11 @@ public class UIManager : Singleton<UIManager>
         breathBar.fillAmount = value;
     }
 
+    public void UpdateBreathBarColor(Color color)
+    {
+        breathBar.color = color;
+    }
+
     public void ShowPreyData(PreyData data)
     {
         PreyDataPanel.SetActive(true);

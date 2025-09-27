@@ -26,6 +26,12 @@ public enum SFX
     SFX8_Tada,
     SFX9_CheersSound,
     SFX10_ClapSound,
+    SFX11_BBiyak,
+    SFX12_Shocked,
+    SFX13_gma,
+    SFX14_dururung,
+    SFX15_Ooo,
+
 
     Count
 }

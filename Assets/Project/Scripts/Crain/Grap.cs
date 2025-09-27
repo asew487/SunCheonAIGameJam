@@ -132,10 +132,16 @@ public class Grap : Singleton<Grap>
         }
     }
 
+    public HitFX hitFX;
+
     public void BreathOut()
     {
         isClosing = true;
         leftClawBlocked = true;
         rightClawBlocked = true;
+        if (hitFX != null)
+        {
+            hitFX.Flash();
+        }
     }
 }

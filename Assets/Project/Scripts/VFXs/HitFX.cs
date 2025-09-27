@@ -9,28 +9,23 @@ public class HitFX : MonoBehaviour
     [SerializeField] private AnimationCurve _flashCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     private SpriteRenderer _spriteRenderer;
-    private MaterialPropertyBlock _propertyBlock;
     private Coroutine _currentFlashCoroutine;
     private static readonly int FlashAmount = Shader.PropertyToID("_FlashAmount");
+    private Material material;
 
     private void Awake()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
-        _propertyBlock = new MaterialPropertyBlock();
-
-        // Initialize flash amount to 0
-        _spriteRenderer.SetPropertyBlock(null);
+        material = _spriteRenderer.sharedMaterial;
     }
 
     void OnDisable()
     {
-        // Reset flash effect when disabled
-        if (_currentFlashCoroutine != null)
+        // Reset the flash effect when the object is disabled
+        if (material != null)
         {
-            StopCoroutine(_currentFlashCoroutine);
-            _currentFlashCoroutine = null;
+            material.SetFloat(FlashAmount, 0f);
         }
-        _spriteRenderer.SetPropertyBlock(null);
     }
 
     /// <summary>
@@ -76,17 +71,13 @@ public class HitFX : MonoBehaviour
             float curvedValue = _flashCurve.Evaluate(normalizedTime);
 
             // Update material property
-            _spriteRenderer.GetPropertyBlock(_propertyBlock);
-            _propertyBlock.SetFloat(FlashAmount, curvedValue);
-            _spriteRenderer.SetPropertyBlock(_propertyBlock);
+            material.SetFloat(FlashAmount, curvedValue);
             
             yield return null;
         }
 
         // Ensure we reach exactly 1.0 at peak
-        _spriteRenderer.GetPropertyBlock(_propertyBlock);
-        _propertyBlock.SetFloat(FlashAmount, 1f);
-        _spriteRenderer.SetPropertyBlock(_propertyBlock);
+        material.SetFloat(FlashAmount, 1f);
 
         // Fall phase (1 to 0)
         elapsedTime = 0f;
@@ -97,15 +88,13 @@ public class HitFX : MonoBehaviour
             float curvedValue = _flashCurve.Evaluate(1f - normalizedTime);
 
             // Update material property
-            _spriteRenderer.GetPropertyBlock(_propertyBlock);
-            _propertyBlock.SetFloat(FlashAmount, curvedValue);
-            _spriteRenderer.SetPropertyBlock(_propertyBlock);
+            material.SetFloat(FlashAmount, curvedValue);
             
             yield return null;
         }
 
         // Ensure we end at exactly 0.0
-        _spriteRenderer.SetPropertyBlock(null);
+        material.SetFloat(FlashAmount, 0f);
 
         _currentFlashCoroutine = null;
     }

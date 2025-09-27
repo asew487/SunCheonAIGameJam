@@ -71,6 +71,11 @@ public class GameManagers : Singleton<GameManagers>
         if (breathTime <= 5f)
         {
             VignetteEffect(true);
+            UIManager.Instance.UpdateBreathBarColor(Color.red);
+        }
+        else
+        {
+            UIManager.Instance.UpdateBreathBarColor(Color.white);
         }
     }
 
@@ -96,7 +101,6 @@ public class GameManagers : Singleton<GameManagers>
         UIManager.Instance.HideMeter();
         breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f);
 
-        SoundManager.Instance.PlaySFX(SFX.SFX6_Enter);
         Invoke(nameof(ShowPreyData), 0.6f);
         CameraManager.Instance.SetConfinement(false);
         VignetteEffect(false);
