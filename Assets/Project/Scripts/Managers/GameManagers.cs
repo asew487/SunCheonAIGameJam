@@ -37,7 +37,7 @@ public class GameManagers : Singleton<GameManagers>
 
     public void InitBreathTime()
     {
-        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f);
+        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f);
     }
 
     void Update()
@@ -58,11 +58,11 @@ public class GameManagers : Singleton<GameManagers>
             SoundManager.Instance.PlaySFX(SFX.SFX7_Choking);
         }
 
-        UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f)));
+        UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f)));
 
         if (!isCrain && Input.GetKeyDown(KeyCode.Space))
         {
-            Kcal = Mathf.Max(0, Mathf.Max(50, Kcal - (int)(Kcal * 0.05f))); //5% 차감
+            Kcal = Mathf.Max(0, Kcal - Mathf.Max(50, (int)(Kcal * 0.05f))); //5% 차감
             CrainAnimator.Instance.HeadDownAnimation();
             Invoke(nameof(CrainStart), 0.55f);
             Invoke(nameof(SoundEnter), 0.3f);
@@ -94,7 +94,7 @@ public class GameManagers : Singleton<GameManagers>
         Grap.Instance.ResetClawPositions();
         Crain.Instance.Init();
         UIManager.Instance.HideMeter();
-        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f);
+        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f);
 
         SoundManager.Instance.PlaySFX(SFX.SFX6_Enter);
         Invoke(nameof(ShowPreyData), 0.6f);

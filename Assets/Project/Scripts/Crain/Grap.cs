@@ -38,11 +38,16 @@ public class Grap : Singleton<Grap>
         }
     }
 
+    float cooltimeSpace = 0.9f;
+    float currentCooltimeSpace = 0f;
     void Update()
     {
+        if (currentCooltimeSpace > 0f)
+            currentCooltimeSpace -= Time.deltaTime;
         // 스페이스바 입력 처리
-        if (!isClosing && Input.GetKeyDown(KeyCode.Space))
+        if (!isClosing && currentCooltimeSpace <= 0f && Input.GetKeyDown(KeyCode.Space))
         {
+            currentCooltimeSpace = cooltimeSpace;
             isClosing = true;
             Catch();
         }

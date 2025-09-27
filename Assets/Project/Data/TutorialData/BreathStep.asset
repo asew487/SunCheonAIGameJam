@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: BreathStep
   m_EditorClassIdentifier: 
   tutorialText:
-  - dddddddddddd
-  - ddddddddddddddddddddd
-  - ddddddddddddddddddd
+  - "\uC5EC\uAE30 \uBCF4\uC774\uB294 \uAC8C\uC774\uC9C0\uB294 "
+  - "\uB0B4\uAC00 \uAC2F\uBC8C \uC18D\uC5D0\uC11C \uC228\uC744 \uCC38\uC744 \uC218
+    \uC788\uB294 \uC2DC\uAC04\uC774\uC57C."
+  - "\uAC8C\uC774\uC9C0\uAC00 \uC804\uBD80 \uB2F3\uC73C\uBA74 \uADF8 \uC989\uC2DC
+    \uC9C0\uC0C1\uC73C\uB85C \uC62C\uB77C\uAC00\uC57C\uD558\uB2C8 \uC8FC\uC758\uD574!"
   typingSpeed: 0.07
   waitTime: 1
   isAutoProceed: 0

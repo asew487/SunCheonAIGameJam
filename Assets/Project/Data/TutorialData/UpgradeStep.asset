@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: UpgradeStep
   m_EditorClassIdentifier: 
   tutorialText:
-  - dddddddddddd
-  - ddddddddddddddddddddd
-  - ddddddddddddddddddd
+  - "\uB098\uB97C \uB9C8\uC6B0\uC2A4\uB85C \uD074\uB9AD\uD558\uBA74 "
+  - "\uCE7C\uB85C\uB9AC\uB97C \uC18C\uBAA8\uD574\uC11C \uB2A5\uB825\uC744 \uC5C5\uADF8\uB808\uC774\uB4DC\uD560
+    \uC218 \uC788\uC5B4!"
   typingSpeed: 0.07
   waitTime: 1
   isAutoProceed: 0

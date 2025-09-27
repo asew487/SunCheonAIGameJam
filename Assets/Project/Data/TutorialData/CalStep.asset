@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: CalStep
   m_EditorClassIdentifier: 
   tutorialText:
-  - dddddddddddd
-  - ddddddddddddddddddddd
-  - ddddddddddddddddddd
+  - "\uAC2F\uBC8C\uC5D0 \uB4E4\uC5B4\uAC08 \uB54C\uB9C8\uB2E4 \uCE7C\uB85C\uB9AC\uAC00
+    \uC18C\uBAA8 \uB3FC."
+  - "\uD558\uC9C0\uB9CC, \uBA39\uC774\uB97C \uCC3E\uC544 \uBA39\uC73C\uBA74 \uCE7C\uB85C\uB9AC\uAC00
+    \uCC28\uC9C0!"
   typingSpeed: 0.07
   waitTime: 1
   isAutoProceed: 0

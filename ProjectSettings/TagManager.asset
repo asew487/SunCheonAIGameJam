@@ -42,5 +42,8 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Fanfare
+    uniqueID: 3953269741
+    locked: 0
   m_RenderingLayers:
   - Default

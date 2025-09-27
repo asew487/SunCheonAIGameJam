@@ -3,6 +3,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.VFX;
 
 public class CameraManager : Singleton<CameraManager>
 {
@@ -56,5 +57,16 @@ public class CameraManager : Singleton<CameraManager>
             yield return null;
         }
         vignetteVolume.weight = to;
+    }
+
+    [SerializeField] VisualEffect[] fanfareEffects;
+    public void PlayFanfareEffects()
+    {
+        foreach (var effect in fanfareEffects)
+        {
+            effect.Play();
+        }
+        SoundManager.Instance.PlaySFX(SFX.SFX9_CheersSound);
+        SoundManager.Instance.PlaySFX(SFX.SFX10_ClapSound);
     }
 }
