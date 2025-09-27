@@ -13,6 +13,7 @@ public class GameManagers : Singleton<GameManagers>
     public PreyData capturedPreyData = null;
     public bool isGamePaused = false;
     public bool isGameOver = false;
+    public float cooldownTime = 0f;
     public int Kcal
     {
         get { return kcal; }
@@ -42,6 +43,7 @@ public class GameManagers : Singleton<GameManagers>
 
     void Update()
     {
+        cooldownTime -= Mathf.Clamp(Time.deltaTime, 0, float.MaxValue);
         if (TutorialManager.Instance.isTutorial) return;
 
         if (isCrain && breathTime > 0)
@@ -60,8 +62,9 @@ public class GameManagers : Singleton<GameManagers>
 
         UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f)));
 
-        if (!isCrain && Input.GetKeyDown(KeyCode.Space))
+        if (!isCrain && cooldownTime <= 0 && !UIManager.Instance.IsUIPopup() && Input.GetKeyDown(KeyCode.Space))
         {
+            cooldownTime = 0.7f;
             Kcal = Mathf.Max(0, Kcal - Mathf.Max(50, (int)(Kcal * 0.05f))); //5% 차감
             CrainAnimator.Instance.HeadDownAnimation();
             Invoke(nameof(CrainStart), 0.55f);
@@ -85,7 +88,7 @@ public class GameManagers : Singleton<GameManagers>
         isCrain = true;
         Crain.Instance.ChangeToCrain();
         UIManager.Instance.ShowMeter();
-        CameraManager.Instance.SetConfinement(true);
+        CameraManager.Instance.SetFollowOffsetY(0f);
     }
 
     void SoundEnter()
@@ -102,7 +105,7 @@ public class GameManagers : Singleton<GameManagers>
         breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f);
 
         Invoke(nameof(ShowPreyData), 0.6f);
-        CameraManager.Instance.SetConfinement(false);
+        CameraManager.Instance.SetFollowOffsetY(5.5f);
         VignetteEffect(false);
         if (capturedPreyData)
         {

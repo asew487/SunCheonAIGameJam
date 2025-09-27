@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class SunMove : MonoBehaviour
 {
-    [SerializeField] List<GameObject> skys = new List<GameObject>();
-    [SerializeField] private Transform target;   // ¸ñÇ¥ ÁöÁ¡
-    [SerializeField] private float duration = 2f; // ÀÌµ¿ ½Ã°£ (ÃÊ)
-    [SerializeField] private float arcHeight = 3f; // Æ÷¹°¼± ³ôÀÌ
+    [SerializeField] private Sky[] skies;
+    [SerializeField] private Transform target;   // ï¿½ï¿½Ç¥ ï¿½ï¿½ï¿½ï¿½
+    [SerializeField] private float duration = 2f; // ï¿½Ìµï¿½ ï¿½Ã°ï¿½ (ï¿½ï¿½)
+    [SerializeField] private float arcHeight = 3f; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
     private Vector3 startPos;
 
@@ -16,6 +16,9 @@ public class SunMove : MonoBehaviour
         startPos = transform.position;
         StartCoroutine(MoveParabola(target.position, duration));
     }
+    
+    bool isMidNight = false;
+    bool isNight = false;
 
     private IEnumerator MoveParabola(Vector3 endPos, float duration)
     {
@@ -26,39 +29,41 @@ public class SunMove : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
-            if (t >= 0.75f)
+            if (t >= 0.5f)
             {
-                skys[3].SetActive(true);
+                if (!isMidNight)
+                {
+                    isMidNight = true;
+                    skies[0].FadeOut();
+                    skies[1].FadeIn();
+                }
             }
-            else if (t >= 0.5f)
+            if (t >= 1f)
             {
-                skys[2].SetActive(true);
-            }
-            else if (t >= 0.25f)
-            {
-                skys[1].SetActive(true);
-            }
-            else
-            {
-                skys[0].SetActive(true);
+                if (!isNight)
+                {
+                    isNight = true;
+                    skies[1].FadeOut();
+                    skies[2].FadeIn();
+                }
             }
 
-            // ±âº» À§Ä¡ (Á÷¼± º¸°£)
+            // ï¿½âº» ï¿½ï¿½Ä¡ (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
             Vector3 currentPos = Vector3.Lerp(startPos, endPos, t);
 
-            // Æ÷¹°¼± È¿°ú (À§·Î º¼·ÏÇÑ °î¼±)
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È¿ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½î¼±)
             float height = arcHeight * Mathf.Sin(Mathf.PI * t);
 
-            // Áß°£ À§Ä¡ + ³ôÀÌ º¸Á¤
+            // ï¿½ß°ï¿½ ï¿½ï¿½Ä¡ + ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             currentPos.y += height;
 
-            // ¿ÀºêÁ§Æ® À§Ä¡ °»½Å
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½ï¿½
             transform.position = currentPos;
 
             yield return null;
         }
 
-        // ¸¶Áö¸· º¸Á¤
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         transform.position = endPos;
     }
 }

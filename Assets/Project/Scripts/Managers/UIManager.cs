@@ -18,7 +18,7 @@ public class UIManager : Singleton<UIManager>
         PreyDataPanel.SetActive(false);
         UpgradeView.SetActive(false);
 
-        if(fade != null)
+        if (fade != null)
         {
             fade.StartFadeIn(); // 일단 페이드 인하며 시작
         }
@@ -29,6 +29,7 @@ public class UIManager : Singleton<UIManager>
         if (PreyDataPanel.activeSelf && Input.GetKeyDown(KeyCode.Space))
         {
             PreyDataPanel.SetActive(false);
+            GameManagers.Instance.cooldownTime = 0.3f;
         }
     }
 
@@ -126,7 +127,7 @@ public class UIManager : Singleton<UIManager>
         preyTierText.text = tierNames.TryGetValue(tier, out var name) ? name : "-";
         preyTierText.GetComponent<CustomRichText>().ShowText(preyTierText.text);
     }
-    
+
     public void SetActiveUpgradeView(bool isActive)
     {
         UpgradeView.SetActive(isActive);
@@ -152,5 +153,10 @@ public class UIManager : Singleton<UIManager>
         int index = SceneManager.GetActiveScene().buildIndex;
 
         SceneManager.LoadScene(index);
+    }
+    
+    public bool IsUIPopup()
+    {
+        return PreyDataPanel.activeSelf || UpgradeView.activeSelf;
     }
 }

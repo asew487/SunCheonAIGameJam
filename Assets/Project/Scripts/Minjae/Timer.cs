@@ -5,12 +5,13 @@ using UnityEngine.UI;
 
 public class Timer : MonoBehaviour
 {
-    [SerializeField] private Transform minuteHand; // ºĞÄ§ ¿ÀºêÁ§Æ®
-    [SerializeField] private float inputSeconds = 10f; // ÀÔ·Â¹ŞÀº ½Ã°£(ÃÊ)
+    [SerializeField] private Transform minuteHand;
+    [SerializeField] private Transform secondHand;
+    [SerializeField] private float inputSeconds = 10f; // ï¿½Ô·Â¹ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½(ï¿½ï¿½)
 
     private void Start()
     {
-        StartCoroutine(StartAfterTutorial()); // Æ©Åä¸®¾ó Á¾·á ´ë±â ¡æ ½ÃÀÛ
+        StartCoroutine(StartAfterTutorial()); // Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     }
 
     private IEnumerator StartAfterTutorial()
@@ -29,20 +30,25 @@ public class Timer : MonoBehaviour
         {
             elapsed += Time.deltaTime;
 
-            // ÇöÀç±îÁö ÁøÇàµÈ ºñÀ² (0~1)
+            // ì •ê·œí™”ëœ ì‹œê°„ê°’ ê³„ì‚° (0~1)
             float t = Mathf.Clamp01(elapsed / duration);
 
-            // 360µµ * ÁøÇà ºñÀ²
-            float angle = 360f * t; // ½Ã°è ¹æÇâÀÌ¸é -°¢µµ
+            // minuteHand: 360ë„ * ì‹œê°„ ì§„í–‰ë¥ 
+            float minuteAngle = 360f * t;
 
-            // ºĞÄ§ È¸Àü Àû¿ë (ZÃà ±âÁØ)
-            minuteHand.localRotation = Quaternion.Euler(0, 0, angle);
+            // secondHand: 360ë„ * 12ë°° (í•œë°”í€´ë‹¹ 12ë²ˆ íšŒì „)
+            float secondAngle = 360f * 12f * t;
+
+            // ë°”ëŠ˜ íšŒì „ ì ìš© (Zì¶• ê¸°ì¤€)
+            minuteHand.localRotation = Quaternion.Euler(0, 0, minuteAngle);
+            secondHand.localRotation = Quaternion.Euler(0, 0, secondAngle);
 
             yield return null;
         }
 
-        // ¸¶Áö¸· º¸Á¤ (Á¤È®È÷ -360µµ)
+        // ìµœì¢…ê°’ ì„¤ì • (ì •í™•íˆ -360ë„)
         minuteHand.localRotation = Quaternion.Euler(0, 0, 360f);
+        secondHand.localRotation = Quaternion.Euler(0, 0, 360f * 12f);
         Debug.Log("Timer End");
 
         NotifyGameOver();
