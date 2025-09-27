@@ -10,10 +10,17 @@ public class Prey : MonoBehaviour
     public bool IsCaptured { get; private set; }
     Collider2D col;
 
+    private SpriteRenderer sr;
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
+        sr = GetComponent<SpriteRenderer>();
+
+        if (preyData.worldSprite != null)
+        {
+            sr.sprite = preyData.worldSprite;
+        }
     }
 
     public void AttachTo(Transform carrier, bool keepCollider = false)

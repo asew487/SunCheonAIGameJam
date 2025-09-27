@@ -1922,7 +1922,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ddb782054973f8478258352728a15d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cinemachineCamera: {fileID: 0}
 --- !u!1 &1351221484
 GameObject:
   m_ObjectHideFlags: 0
@@ -2089,6 +2088,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   birdData: {fileID: 11400000, guid: 9ed45a38e7d250b4ba5fd999f0fea6bd, type: 2}
+  Head: {fileID: 1744647420}
+  Body: {fileID: 1572496799}
+  Common: {fileID: 1447854110}
 --- !u!4 &1358438956
 Transform:
   m_ObjectHideFlags: 0
@@ -2300,6 +2302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 129f98218251e134eb93e960f79c9c9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  capturedPreyData: {fileID: 0}
 --- !u!4 &1521043162
 Transform:
   m_ObjectHideFlags: 0
@@ -3008,6 +3011,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
+  beak: {fileID: 1212488584}
 --- !u!66 &1744647421
 CompositeCollider2D:
   m_ObjectHideFlags: 0
