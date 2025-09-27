@@ -5,42 +5,24 @@ using UnityEngine.Audio;
 // 각 배경음악
 public enum BGM
 {
-    BGM0_MainLobby,
-
-    BGM1_MainGame1,
-    BGM2_MainGame2,
-    BGM3_MainGame3,
-
-    BGM4_Shop1,
-    BGM5_Shop2,
-
+    BGM0_beach,
+    BGM1_Main,
+    BGM2_InGame,
+    BGM3_InGame,
     Count
 }
 
 // 각 효과음
 public enum SFX
 {
-    SFX0_BallStart,
-    SFX1_BallHit,
-    SFX2_ChoiceBall,
-    SFX3_ButtonClick,
-    SFX4_PositiveSound,
-    SFX5_NegativeSound,
-    SFX6_purChase,
-    SFX7_CheersSound,
-    SFX8_ClapSound,
-    SFX9_EndCue,
-    SFX10_EndRound,
-    SFX11_RouletteSound,
-    SFX12_Leader,
-    SFX13_Doppelganger,
-    SFX14_Giant,
-    SFX15_Terrorist,
-    SFX16_Hot,
-    SFX17_MissionFail,
-    SFX18_SettingCard,
-    SFX19_TableBurn,
-    SFX20_BallBurn,
+    SFX0_SelButton,
+    SFX1_CoinUI,
+    SFX2_Foot,
+    SFX3_Nyah,
+    SFX4_Close,
+    SFX5_Warning,
+    SFX6_Enter,
+
     Count
 }
 

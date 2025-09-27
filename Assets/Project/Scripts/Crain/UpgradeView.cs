@@ -62,62 +62,66 @@ public class UpgradeView : Singleton<UpgradeView>
             int currentKcal = GameManagers.Instance.Kcal;
 
             if (powerUpgradeBtn != null)
-                powerUpgradeBtn.interactable = currentKcal >= powerUpgradeCost;
+                powerUpgradeBtn.interactable = currentKcal >= curPowerUpgradeCost && powerUpgradeAmount < 30 && currentKcal > 100;
             if (speedUpgradeBtn != null)
-                speedUpgradeBtn.interactable = currentKcal >= speedUpgradeCost;
+                speedUpgradeBtn.interactable = currentKcal >= curSpeedUpgradeCost && speedUpgradeAmount < 30 && currentKcal > 100;
             if (staminaUpgradeBtn != null)
-                staminaUpgradeBtn.interactable = currentKcal >= staminaUpgradeCost;
+                staminaUpgradeBtn.interactable = currentKcal >= curStaminaUpgradeCost && staminaUpgradeAmount < 30 && currentKcal > 100;
         }
 
         // 업그레이드 정보 텍스트 업데이트
         if (powerUpgradeText != null)
-            powerUpgradeText.text = $"{powerUpgradeAmount} / 30";
+            powerUpgradeText.text = powerUpgradeAmount >= 30 ? "MAX" : $"{powerUpgradeAmount} / 30";
         if (speedUpgradeText != null)
-            speedUpgradeText.text = $"{speedUpgradeAmount} / 30";
+            speedUpgradeText.text = speedUpgradeAmount >= 30 ? "MAX" : $"{speedUpgradeAmount} / 30";
         if (staminaUpgradeText != null)
-            staminaUpgradeText.text = $"{staminaUpgradeAmount} / 30";
+            staminaUpgradeText.text = staminaUpgradeAmount >= 30 ? "MAX" : $"{staminaUpgradeAmount} / 30";
 
         if (powerKcalText != null)
-            powerKcalText.text = curPowerUpgradeCost.ToString() + kcalSuffix;
+            powerKcalText.text = powerUpgradeAmount >= 30 ? "MAX" : curPowerUpgradeCost.ToString() + kcalSuffix;
         if (speedKcalText != null)
-            speedKcalText.text = curSpeedUpgradeCost.ToString() + kcalSuffix;
+            speedKcalText.text = speedUpgradeAmount >= 30 ? "MAX" : curSpeedUpgradeCost.ToString() + kcalSuffix;
         if (staminaKcalText != null)
-            staminaKcalText.text = curStaminaUpgradeCost.ToString() + kcalSuffix;
+            staminaKcalText.text = staminaUpgradeAmount >= 30 ? "MAX" : curStaminaUpgradeCost.ToString() + kcalSuffix;
     }
 
     public void PowerUpgrade()
     {
-        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curPowerUpgradeCost)
+        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curPowerUpgradeCost && powerUpgradeAmount < 30 && GameManagers.Instance.Kcal > 100)
         {
             // kcal 소비
             GameManagers.Instance.Kcal -= curPowerUpgradeCost;
             powerUpgradeAmount += 1;
 
             curPowerUpgradeCost = powerUpgradeCost * powerUpgradeAmount;
+            SoundManager.Instance.PlaySFX(SFX.SFX1_CoinUI);
         }
     }
 
     public void SpeedUpgrade()
     {
-        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curSpeedUpgradeCost)
+        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curSpeedUpgradeCost && speedUpgradeAmount < 30 && GameManagers.Instance.Kcal > 100)
         {
             // kcal 소비
             GameManagers.Instance.Kcal -= curSpeedUpgradeCost;
             speedUpgradeAmount += 1;
 
             curSpeedUpgradeCost = speedUpgradeCost * speedUpgradeAmount;
+            SoundManager.Instance.PlaySFX(SFX.SFX1_CoinUI);
         }
     }
 
     public void DivingUpgrade()
     {
-        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curStaminaUpgradeCost)
+        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curStaminaUpgradeCost && staminaUpgradeAmount < 30 && GameManagers.Instance.Kcal > 100)
         {
             // kcal 소비
             GameManagers.Instance.Kcal -= curStaminaUpgradeCost;
             staminaUpgradeAmount += 1;
 
             curStaminaUpgradeCost = staminaUpgradeCost * staminaUpgradeAmount;
+            GameManagers.Instance.InitBreathTime();
+            SoundManager.Instance.PlaySFX(SFX.SFX1_CoinUI);
         }
     }
 }

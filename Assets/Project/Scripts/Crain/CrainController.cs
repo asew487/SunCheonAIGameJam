@@ -13,6 +13,10 @@ public class CrainController : MonoBehaviour
     public GameObject beak;
 
     public Sprite[] images = new Sprite[2];
+    
+    [Header("Sound Settings")]
+    private float walkSoundTimer = 0f;
+    private const float walkSoundCooltime = 0.7f; // 0.7초 쿨타임
 
     void Awake()
     {
@@ -82,6 +86,9 @@ public class CrainController : MonoBehaviour
         Vector2 velocity = moveInput.normalized * moveSpeed;
         rb.linearVelocity = velocity;
 
+        // 걸음 사운드 처리
+        HandleWalkSound();
+
         // Y 좌표 강제 제한 (추가 안전장치)
         if (transform.position.y > initialYPosition)
         {
@@ -103,6 +110,32 @@ public class CrainController : MonoBehaviour
         else
         {
             spriteRenderer.sprite = images[0];
+        }
+    }
+    
+    void HandleWalkSound()
+    {
+        // 쿨타임 감소
+        if (walkSoundTimer > 0)
+        {
+            walkSoundTimer -= Time.deltaTime;
+        }
+        
+        // X축 움직임만 확인 (Y축 제외)
+        bool isWalking = Mathf.Abs(moveInput.x) > 0.1f && Mathf.Abs(rb.linearVelocity.x) > 0.1f && !GameManagers.Instance.IsCrain;
+        
+        if (isWalking && walkSoundTimer <= 0)
+        {
+            PlayWalkSound();
+            walkSoundTimer = walkSoundCooltime; // 쿨타임 설정
+        }
+    }
+    
+    void PlayWalkSound()
+    {
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlaySFX(SFX.SFX2_Foot);
         }
     }
 

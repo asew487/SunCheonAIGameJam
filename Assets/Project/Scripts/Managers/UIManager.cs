@@ -84,7 +84,6 @@ public class UIManager : Singleton<UIManager>
 
     public void ShowPreyData(PreyData data)
     {
-        // UI ���� ǥ��
         PreyDataPanel.SetActive(true);
 
         PreyTierToText(data.tier);
@@ -99,7 +98,7 @@ public class UIManager : Singleton<UIManager>
         }
         preyNameText.GetComponent<CustomRichText>().ShowText(preyNameText.text);
         preyDescriptionText.text = data.preyDescription;
-        preyCalText.text = data.preyCalorie.ToString();
+        preyCalText.text = data.preyCalorie.ToString() + " Kcal";
         preyImage.sprite = data.preySprite;
         preyGlowEffect.material = glowEffectMat[(int)data.tier];
 
