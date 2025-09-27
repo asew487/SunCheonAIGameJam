@@ -76,6 +76,7 @@ public class UIManager : Singleton<UIManager>
 
         // 게임에 적용할 것
         GameManagers.Instance.Kcal += data.preyCalorie;
+        GameManagers.Instance.capturedPreyData = null;
         // ToDo 움직임 막기, 시간초 안 흐르게 하기
     }
 
