@@ -120,8 +120,10 @@ public class Grap : Singleton<Grap>
                     GameManagers.Instance.capturedPreyData = prey.PreyData;
                     // Prey 컴포넌트가 있다면, 해당 오브젝트를 잡음
                     Destroy(prey.gameObject);
+                    SoundManager.Instance.PlaySFX(SFX.SFX3_Nyah);
                 }
             }
+            SoundManager.Instance.PlaySFX(SFX.SFX4_Close);
         }
     }
 

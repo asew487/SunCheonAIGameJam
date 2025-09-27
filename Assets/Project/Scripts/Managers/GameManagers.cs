@@ -29,29 +29,43 @@ public class GameManagers : Singleton<GameManagers>
     void Start()
     {
         Kcal = Crain.Instance.birdData.kcal;
+        InitBreathTime();
+        BGM[] bGMs = { BGM.BGM2_InGame, BGM.BGM3_InGame };
+        SoundManager.Instance.PlayRndBgm(bGMs, true);
+    }
+
+    public void InitBreathTime()
+    {
         breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f);
     }
 
     void Update()
     {
+        if (TutorialManager.Instance.isTutorial) return;
+
         if (isCrain && breathTime > 0)
             breathTime -= Time.deltaTime;
 
         if (isCrain && breathTime <= 0)
         {
             Grap.Instance.BreathOut();
+            if (capturedPreyData != null)
+            {
+                capturedPreyData = null;
+            }
         }
 
-        UIManager.Instance.UpdateBreathBar(breathTime / Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f));
+        UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f)));
 
         if (!isCrain && Input.GetKeyDown(KeyCode.Space))
         {
             Kcal = Mathf.Max(0, Kcal - 100);
             CrainAnimator.Instance.HeadDownAnimation();
             Invoke(nameof(CrainStart), 0.55f);
+            Invoke(nameof(SoundEnter), 0.3f);
         }
 
-        if (GetBreathTimePercent() <= 0.3f)
+        if (breathTime <= 5f)
         {
             VignetteEffect(true);
         }
@@ -66,6 +80,11 @@ public class GameManagers : Singleton<GameManagers>
         CameraManager.Instance.SetConfinement(true);
     }
 
+    void SoundEnter()
+    {
+        SoundManager.Instance.PlaySFX(SFX.SFX6_Enter);
+    }
+
     public void CrainEnd()
     {
         isCrain = false;
@@ -74,6 +93,7 @@ public class GameManagers : Singleton<GameManagers>
         UIManager.Instance.HideMeter();
         breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f);
 
+        SoundManager.Instance.PlaySFX(SFX.SFX6_Enter);
         Invoke(nameof(ShowPreyData), 0.6f);
         CameraManager.Instance.SetConfinement(false);
         VignetteEffect(false);
@@ -101,6 +121,7 @@ public class GameManagers : Singleton<GameManagers>
             if (!isVignette)
             {
                 isVignette = true;
+                SoundManager.Instance.PlaySFX(SFX.SFX5_Warning);
                 CameraManager.Instance.VignetteIn(1);
             }
         }

@@ -10,7 +10,14 @@ public class Timer : MonoBehaviour
 
     private void Start()
     {
-        StartCoroutine(RotateFullCircle(inputSeconds));
+        StartCoroutine(StartAfterTutorial()); // 튜토리얼 종료 대기 → 시작
+    }
+
+    private IEnumerator StartAfterTutorial()
+    {
+        yield return new WaitUntil(() => TutorialManager.Instance == null || !TutorialManager.Instance.isTutorial);
+
+        yield return RotateFullCircle(inputSeconds);
     }
 
     private IEnumerator RotateFullCircle(float duration)
