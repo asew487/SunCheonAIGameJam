@@ -546,7 +546,7 @@ MonoBehaviour:
   IgnoreTimeScale: 0
   WorldUpOverride: {fileID: 0}
   ChannelMask: -1
-  UpdateMethod: 2
+  UpdateMethod: 0
   BlendUpdateMethod: 1
   LensModeOverride:
     Enabled: 0
@@ -2303,6 +2303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   capturedPreyData: {fileID: 0}
+  isGamePaused: 0
 --- !u!4 &1521043162
 Transform:
   m_ObjectHideFlags: 0

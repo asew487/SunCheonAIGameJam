@@ -17,9 +17,9 @@ public class Prey : MonoBehaviour
         col = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
 
-        if (preyData.worldSprite != null)
+        if (preyData.preySprite != null)
         {
-            sr.sprite = preyData.worldSprite;
+            sr.sprite = preyData.preySprite;
         }
     }
 

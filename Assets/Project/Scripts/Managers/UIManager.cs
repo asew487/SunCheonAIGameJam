@@ -70,7 +70,7 @@ public class UIManager : Singleton<UIManager>
         preyNameText.text = data.preyName;
         preyDescriptionText.text = data.preyDescription;
         preyCalText.text = data.preyCalorie.ToString();
-        preyImage.sprite = data.capturedSprite;
+        preyImage.sprite = data.preySprite;
         preyGlowEffect.material = glowEffectMat[(int)data.tier];
         PreyTierToText(data.tier);
 
