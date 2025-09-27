@@ -17,4 +17,9 @@ MonoBehaviour:
   stretchSpeed: 5
   breathTime: 15
   calorie: 0
-  upgradeTiers: []
+  upgradeStats:
+  - powerMul: 0
+    moveSpeedMul: 0
+    stretchSpeedMul: 0
+    breathTimeMul: 0
+    cost: 0

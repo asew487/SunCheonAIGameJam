@@ -6,6 +6,20 @@ public class GameManagers : Singleton<GameManagers>
     float gameTime;
     float breathTime;
     bool isCrain = false;
+    public bool IsCrain => isCrain;
+    private int kcal = 0;
+
+    public PreyData capturedPreyData = null;
+    public bool isGamePaused = false;
+    public int Kcal
+    {
+        get { return kcal; }
+        set
+        {
+            kcal = value;
+            UIManager.Instance.UpdateKcalText();
+         }
+    }
     protected override void OnAwake()
     {
 
@@ -13,19 +27,49 @@ public class GameManagers : Singleton<GameManagers>
 
     void Start()
     {
-
+        Kcal = Crain.Instance.birdData.kcal;
+        breathTime = Crain.Instance.birdData.maxStamina;
     }
 
     void Update()
     {
         if (isCrain && breathTime > 0)
             breathTime -= Time.deltaTime;
-        
+
+        if (isCrain && breathTime <= 0)
+        {
+            Grap.Instance.BreathOut();
+        }
+
+        UIManager.Instance.UpdateBreathBar(breathTime / Crain.Instance.birdData.maxStamina);
+
+        if (!isCrain && Input.GetKeyDown(KeyCode.Space))
+        {
+            Kcal = Mathf.Max(0, Kcal - 100);
+            Invoke(nameof(CrainStart), 0.3f);
+        }
     }
 
+    [ContextMenu("CrainStart")]
     public void CrainStart()
     {
-        breathTime = Crain.Instance.birdData.maxStamina;
         isCrain = true;
+        Crain.Instance.ChangeToCrain();
+        UIManager.Instance.ShowMeter();
+    }
+
+    public void CrainEnd()
+    {
+        isCrain = false;
+        Grap.Instance.ResetClawPositions();
+        Crain.Instance.Init();
+        UIManager.Instance.HideMeter();
+        breathTime = Crain.Instance.birdData.maxStamina;
+
+        // 먹는 동작? 애니메이션 수행 후 UI 뜨게? 
+        if(capturedPreyData != null)
+        {
+            UIManager.Instance.ShowPreyData(capturedPreyData);
+        }
     }
 }
