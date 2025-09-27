@@ -23,3 +23,4 @@ MonoBehaviour:
   birdProfile: {fileID: 21300000, guid: 250814e7501bc314ab87076abffd2073, type: 3}
   isHappy: 1
   isTwinkle: 0
+  textSfx: 0f0000000e000000
