@@ -19,7 +19,7 @@ public class CrainController : MonoBehaviour
 
     void Start()
     {
-        moveSpeed = Crain.Instance.birdData.speed;
+        moveSpeed = Crain.Instance.birdData.speed * (1 + Crain.Instance.birdData.speedUpgradeAmount * 0.1f);
         rb = GetComponent<Rigidbody2D>();
         
         if (rb == null)
@@ -89,7 +89,12 @@ public class CrainController : MonoBehaviour
     {
         Vector3 targetPosition = new Vector3(transform.position.x, initialYPosition, transform.position.z);
         Vector2 direction = (targetPosition - transform.position).normalized;
-        rb.linearVelocity = direction * Crain.Instance.birdData.power;
+
+        float speed = Crain.Instance.birdData.power * (1 + Crain.Instance.birdData.powerUpgradeAmount * 0.1f);
+        if (GameManagers.Instance.capturedPreyData != null)
+            speed = Mathf.Max(10, speed - GameManagers.Instance.capturedPreyData.preyWeight);
+
+        rb.linearVelocity = direction * speed;
 
         if (initialYPosition <= transform.position.y)
         {
