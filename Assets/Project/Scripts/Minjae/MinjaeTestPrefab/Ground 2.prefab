@@ -101,11 +101,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5341759b154603d4f9abbc547bf2ab28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  preyTierList: {fileID: 11400000, guid: 3edc0c48cbfeadf42a974355a0a13958, type: 2}
+  preyTierList: {fileID: 11400000, guid: d2572032dffc6934f9959ea61c401f39, type: 2}
   tierWeights:
   - tier: 1
     weight: 0.6
-  - tier: 1
+  - tier: 2
     weight: 0.3
   - tier: 3
     weight: 0.1
