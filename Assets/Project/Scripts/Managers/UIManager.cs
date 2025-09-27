@@ -2,6 +2,7 @@ using Jo1;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIManager : Singleton<UIManager>
@@ -16,12 +17,20 @@ public class UIManager : Singleton<UIManager>
         Meter.SetActive(false);
         PreyDataPanel.SetActive(false);
 
+        if(fade != null)
+        {
+            fade.StartFadeIn(); // 일단 페이드 인하며 시작
+        }
     }
 
     public GameObject Meter;
     public TextMeshProUGUI KcalText;
     public Image breathBar;
     public GameObject UpgradeView;
+
+    [Header(" ----- Fade In / Out -----")]
+    public FadeController fade;
+    public GameObject GameOverPanel;
 
     [Header(" ----- Prey ���� �г� -----")]
     public GameObject PreyDataPanel;
@@ -89,5 +98,22 @@ public class UIManager : Singleton<UIManager>
     public void SetActiveUpgradeView(bool isActive)
     {
         UpgradeView.SetActive(isActive);
+    }
+
+    public void ShowGameOverPanel()
+    {
+        GameOverPanel.SetActive(true);
+    }
+
+    public void OnClickMainBtn()
+    {
+        SceneManager.LoadScene("MainScene");
+    }
+
+    public void OnClickRetryBtn()
+    {
+        int index = SceneManager.GetActiveScene().buildIndex;
+
+        SceneManager.LoadScene(index);
     }
 }

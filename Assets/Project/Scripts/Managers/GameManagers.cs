@@ -11,6 +11,7 @@ public class GameManagers : Singleton<GameManagers>
 
     public PreyData capturedPreyData = null;
     public bool isGamePaused = false;
+    public bool isGameOver = false;
     public int Kcal
     {
         get { return kcal; }
