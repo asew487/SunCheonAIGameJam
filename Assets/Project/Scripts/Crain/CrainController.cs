@@ -4,15 +4,17 @@ public class CrainController : MonoBehaviour
 {
     [Header("Movement Settings")]
     public float moveSpeed = 5f;
-
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private float initialYPosition;
+    CompositeCollider2D collider2D;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        moveSpeed = Crain.Instance.birdData.speed;
         rb = GetComponent<Rigidbody2D>();
+        collider2D = GetComponent<CompositeCollider2D>();
         if (rb == null)
         {
             rb = gameObject.AddComponent<Rigidbody2D>();
@@ -28,7 +30,21 @@ public class CrainController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // 입력 받기
+        if (Grap.Instance.IsClosing)
+        {
+            if (Grap.Instance.AllClawBlocked)
+            {
+                ResetToPosition();
+            }
+            else
+            {
+                rb.linearVelocity = Vector2.zero; // 이동 멈춤
+            }
+            // 부리가 닫히는 동안 이동 불가
+            return;
+        }
+        collider2D.isTrigger = false;
+
         moveInput.x = Input.GetAxisRaw("Horizontal");
         moveInput.y = Input.GetAxisRaw("Vertical");
 
@@ -37,10 +53,7 @@ public class CrainController : MonoBehaviour
         {
             moveInput.y = 0; // 위쪽 이동 차단
         }
-    }
 
-    void FixedUpdate()
-    {
         // Rigidbody2D로 이동
         Vector2 velocity = moveInput.normalized * moveSpeed;
         rb.linearVelocity = velocity;
@@ -58,5 +71,21 @@ public class CrainController : MonoBehaviour
                 rb.linearVelocityY = 0;
             }
         }
+    }
+
+    void ResetToPosition()
+    {
+        Vector3 targetPosition = new Vector3(transform.position.x, initialYPosition, transform.position.z);
+        Vector2 direction = (targetPosition - transform.position).normalized;
+        rb.linearVelocity = direction * moveSpeed;
+
+        if (Vector3.Distance(transform.position, targetPosition) < 0.1f)
+        {
+            transform.position = targetPosition;
+            rb.linearVelocity = Vector2.zero;
+            Grap.Instance.ResetClawPositions();
+        }
+
+        collider2D.isTrigger = true; // 충돌 비활성화
     }
 }
