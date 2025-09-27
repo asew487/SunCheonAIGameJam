@@ -4897,6 +4897,9 @@ MonoBehaviour:
   KcalText: {fileID: 980460965}
   breathBar: {fileID: 1739938395}
   UpgradeView: {fileID: 855415825}
+  fade: {fileID: 0}
+  GameOverPanel: {fileID: 0}
+  scoreText: {fileID: 0}
   PreyDataPanel: {fileID: 1301114084}
   preyTierText: {fileID: 1351221486}
   preyNameText: {fileID: 1982485050}
@@ -4956,6 +4959,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   capturedPreyData: {fileID: 0}
   isGamePaused: 0
+  isGameOver: 0
 --- !u!4 &1521043162
 Transform:
   m_ObjectHideFlags: 0
