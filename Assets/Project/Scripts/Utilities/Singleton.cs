@@ -12,7 +12,7 @@ namespace Jo1
             {
                 if (ReferenceEquals(instance, null))
                 {
-                    instance = FindObjectOfType<T>();
+                    instance = FindFirstObjectByType<T>();
                 }
 
                 return instance;

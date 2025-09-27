@@ -8,6 +8,8 @@ public class GameManagers : Singleton<GameManagers>
     bool isCrain = false;
     public bool IsCrain => isCrain;
     private int kcal = 0;
+
+    public PreyData capturedPreyData = null;
     public int Kcal
     {
         get { return kcal; }
@@ -62,5 +64,11 @@ public class GameManagers : Singleton<GameManagers>
         Crain.Instance.Init();
         UIManager.Instance.HideMeter();
         breathTime = Crain.Instance.birdData.maxStamina;
+
+        // 먹는 동작? 애니메이션 수행 후 UI 뜨게? 
+        if(capturedPreyData != null)
+        {
+            UIManager.Instance.ShowPreyData(capturedPreyData);
+        }
     }
 }
