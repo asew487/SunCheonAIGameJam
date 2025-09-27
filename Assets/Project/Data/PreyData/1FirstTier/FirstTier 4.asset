@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 29770b02182a4ed4b8ed473dfc15cd4f, type: 3}
-  m_Name: FifthTier 2
+  m_Name: FirstTier 4
   m_EditorClassIdentifier: 
   preyName: 
   preyDescription: 
   capturedSprite: {fileID: 0}
-  preyCalorie: 0
-  preyWeight: 0
-  tier: 4
+  worldSprite: {fileID: 0}
+  preyCalorie: 69
+  preyWeight: 11
+  tier: 0

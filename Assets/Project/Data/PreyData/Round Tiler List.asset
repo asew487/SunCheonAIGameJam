@@ -16,9 +16,6 @@ MonoBehaviour:
   - tier: 0
     prefabs:
     - {fileID: 6796875896842615139, guid: fb6a5043580d50f41bd896d9fad5614c, type: 3}
-    - {fileID: 6796875896842615139, guid: 491ee2dd1448aa34ba506a87b276162d, type: 3}
-    - {fileID: 6796875896842615139, guid: c9d7269f8abfcca458fb73d18fff0ed2, type: 3}
-    - {fileID: 6796875896842615139, guid: af01fd8d0418ec8408adcb309e8aae98, type: 3}
   - tier: 1
     prefabs:
     - {fileID: 6796875896842615139, guid: 997828deefa83e84988dbbc63b66800e, type: 3}

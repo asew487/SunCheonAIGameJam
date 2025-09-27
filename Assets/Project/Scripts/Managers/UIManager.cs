@@ -15,7 +15,15 @@ public class UIManager : Singleton<UIManager>
     {
         Meter.SetActive(false);
         PreyDataPanel.SetActive(false);
+        UpgradeView.SetActive(false);
+    }
 
+    void Update()
+    {
+        if (PreyDataPanel.activeSelf && Input.GetKeyDown(KeyCode.Space))
+        {
+            PreyDataPanel.SetActive(false);
+        }
     }
 
     public GameObject Meter;
@@ -36,11 +44,11 @@ public class UIManager : Singleton<UIManager>
     // Ƽ�� UI ǥ�ÿ����� ����
     private static readonly Dictionary<ETier, string> tierNames = new()
 {
-    { ETier.FirstTier,  "Ŀ��" },
-    { ETier.SecondTier, "����" },
-    { ETier.ThirdTier,  "����" },
-    { ETier.FourthTier, "����" },
-    { ETier.FifthTier,  "��������" }
+    { ETier.FirstTier,  "<cw>티어1</cw>" },
+    { ETier.SecondTier, "<cw>티어2</cw>" },
+    { ETier.ThirdTier,  "<cw>티어3</cw>" },
+    { ETier.FourthTier, "<cw>티어4</cw>" },
+    { ETier.FifthTier,  "<cw>티어5</cw>" }
 };
 
     public void ShowMeter()
@@ -68,22 +76,29 @@ public class UIManager : Singleton<UIManager>
         // UI ���� ǥ��
         PreyDataPanel.SetActive(true);
 
-        preyNameText.text = data.preyName;
+        PreyTierToText(data.tier);
+
+        if (data.tier == ETier.FifthTier)
+        {
+            preyNameText.text = "<ra><cs>" + data.preyName + "</cs></ra>";
+        }
+        else
+        {
+            preyNameText.text = "<cj>" + data.preyName + "</cj>";
+        }
+        preyNameText.GetComponent<CustomRichText>().ShowText(preyNameText.text);
         preyDescriptionText.text = data.preyDescription;
         preyCalText.text = data.preyCalorie.ToString();
         preyImage.sprite = data.capturedSprite;
         preyGlowEffect.material = glowEffectMat[(int)data.tier];
-        PreyTierToText(data.tier);
 
-        // ���ӿ� ������ ��
         GameManagers.Instance.Kcal += data.preyCalorie;
-        GameManagers.Instance.capturedPreyData = null;
-        // ToDo ������ ����, �ð��� �� �帣�� �ϱ�
     }
 
     public void PreyTierToText(ETier tier)
     {
         preyTierText.text = tierNames.TryGetValue(tier, out var name) ? name : "-";
+        preyTierText.GetComponent<CustomRichText>().ShowText(preyTierText.text);
     }
     
     public void SetActiveUpgradeView(bool isActive)

@@ -1,8 +1,9 @@
+using Jo1;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UpgradeView : MonoBehaviour
+public class UpgradeView : Singleton<UpgradeView>
 {
     [SerializeField] Button powerUpgradeBtn;
     [SerializeField] Button speedUpgradeBtn;
@@ -27,8 +28,15 @@ public class UpgradeView : MonoBehaviour
     int curStaminaUpgradeCost = 100;
 
     [SerializeField] int powerUpgradeAmount = 1;
+    public int PowerUpgradeAmount => powerUpgradeAmount;
     [SerializeField] int speedUpgradeAmount = 1;
+    public int SpeedUpgradeAmount => speedUpgradeAmount;
     [SerializeField] int staminaUpgradeAmount = 1;
+    public int StaminaUpgradeAmount => staminaUpgradeAmount;
+
+    protected override void OnAwake()
+    {
+    }
 
     void Start()
     {
@@ -84,9 +92,8 @@ public class UpgradeView : MonoBehaviour
             // kcal 소비
             GameManagers.Instance.Kcal -= curPowerUpgradeCost;
             powerUpgradeAmount += 1;
-            Crain.Instance.birdData.powerUpgradeAmount = powerUpgradeAmount;
 
-            curPowerUpgradeCost = curPowerUpgradeCost * powerUpgradeAmount;
+            curPowerUpgradeCost = powerUpgradeCost * powerUpgradeAmount;
         }
     }
 
@@ -97,9 +104,8 @@ public class UpgradeView : MonoBehaviour
             // kcal 소비
             GameManagers.Instance.Kcal -= curSpeedUpgradeCost;
             speedUpgradeAmount += 1;
-            Crain.Instance.birdData.speedUpgradeAmount = speedUpgradeAmount;
 
-            curSpeedUpgradeCost = curSpeedUpgradeCost * speedUpgradeAmount;
+            curSpeedUpgradeCost = speedUpgradeCost * speedUpgradeAmount;
         }
     }
 
@@ -110,9 +116,8 @@ public class UpgradeView : MonoBehaviour
             // kcal 소비
             GameManagers.Instance.Kcal -= curStaminaUpgradeCost;
             staminaUpgradeAmount += 1;
-            Crain.Instance.birdData.staminaUpgradeAmount = staminaUpgradeAmount;
 
-            curStaminaUpgradeCost = curStaminaUpgradeCost * staminaUpgradeAmount;
+            curStaminaUpgradeCost = staminaUpgradeCost * staminaUpgradeAmount;
         }
     }
 }

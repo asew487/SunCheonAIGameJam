@@ -15,6 +15,7 @@ MonoBehaviour:
   preyName: 
   preyDescription: 
   capturedSprite: {fileID: 0}
-  preyCalorie: 0
-  preyWeight: 0
+  worldSprite: {fileID: 0}
+  preyCalorie: 384
+  preyWeight: 48
   tier: 2

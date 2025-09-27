@@ -28,7 +28,7 @@ public class GameManagers : Singleton<GameManagers>
     void Start()
     {
         Kcal = Crain.Instance.birdData.kcal;
-        breathTime = Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount;
+        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f);
     }
 
     void Update()
@@ -41,12 +41,13 @@ public class GameManagers : Singleton<GameManagers>
             Grap.Instance.BreathOut();
         }
 
-        UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount));
+        UIManager.Instance.UpdateBreathBar(breathTime / Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f));
 
         if (!isCrain && Input.GetKeyDown(KeyCode.Space))
         {
             Kcal = Mathf.Max(0, Kcal - 100);
-            Invoke(nameof(CrainStart), 0.3f);
+            CrainAnimator.Instance.HeadDownAnimation();
+            Invoke(nameof(CrainStart), 0.55f);
         }
 
         if (GetBreathTimePercent() <= 0.3f)
@@ -70,19 +71,25 @@ public class GameManagers : Singleton<GameManagers>
         Grap.Instance.ResetClawPositions();
         Crain.Instance.Init();
         UIManager.Instance.HideMeter();
-        breathTime = Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount;
+        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f);
 
+        Invoke(nameof(ShowPreyData), 0.6f);
+        CameraManager.Instance.SetConfinement(false);
+        VignetteEffect(false);
+        CrainAnimator.Instance.HeadUpAnimation();
+    }
+
+    void ShowPreyData()
+    {
         if (capturedPreyData != null)
         {
             UIManager.Instance.ShowPreyData(capturedPreyData);
         }
-        CameraManager.Instance.SetConfinement(false);
-        VignetteEffect(false);
     }
 
     public float GetBreathTimePercent()
     {
-        return breathTime / (Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount);
+        return breathTime / Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.2f);
     }
 
     bool isVignette = false;

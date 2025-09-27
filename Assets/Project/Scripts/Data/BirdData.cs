@@ -11,8 +11,8 @@ public class BirdData : ScriptableObject
     public float speed;
     public int kcal;
 
-    [Header("Bird Upgrade")]
-    public int powerUpgradeAmount = 1;
-    public int staminaUpgradeAmount = 1;
-    public float speedUpgradeAmount = 1f;
+    // [Header("Bird Upgrade")]
+    // public int powerUpgradeAmount = 1;
+    // public int staminaUpgradeAmount = 1;
+    // public float speedUpgradeAmount = 1f;
 }

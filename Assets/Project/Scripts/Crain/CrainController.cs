@@ -22,7 +22,6 @@ public class CrainController : MonoBehaviour
 
     void Start()
     {
-        moveSpeed = Crain.Instance.birdData.speed * (1 + Crain.Instance.birdData.speedUpgradeAmount * 0.1f);
         rb = GetComponent<Rigidbody2D>();
         
         if (rb == null)
@@ -58,17 +57,27 @@ public class CrainController : MonoBehaviour
         moveInput.x = Input.GetAxisRaw("Horizontal");
         moveInput.y = Input.GetAxisRaw("Vertical");
 
-        // Y 좌표 제한 확인
-        if (transform.position.y >= initialYPosition && moveInput.y > 0)
+        if (moveInput.x > 0)
         {
-            moveInput.y = 0; // 위쪽 이동 차단
+            transform.localRotation = Quaternion.Euler(0, 180, 0);
         }
+        else if (moveInput.x < 0)
+        {
+            transform.localRotation = Quaternion.Euler(0, 0, 0);
+        }
+
+        // Y 좌표 제한 확인
+            if (transform.position.y >= initialYPosition && moveInput.y > 0)
+            {
+                moveInput.y = 0; // 위쪽 이동 차단
+            }
 
         if (!GameManagers.Instance.IsCrain)
         {
             moveInput.y = 0;
         }
 
+        moveSpeed = Crain.Instance.birdData.speed * (1 + UpgradeView.Instance.SpeedUpgradeAmount * 0.1f);
         // Rigidbody2D로 이동
         Vector2 velocity = moveInput.normalized * moveSpeed;
         rb.linearVelocity = velocity;
@@ -102,7 +111,7 @@ public class CrainController : MonoBehaviour
         Vector3 targetPosition = new Vector3(transform.position.x, initialYPosition, transform.position.z);
         Vector2 direction = (targetPosition - transform.position).normalized;
 
-        float speed = Crain.Instance.birdData.power * (1 + Crain.Instance.birdData.powerUpgradeAmount * 0.1f);
+        float speed = Crain.Instance.birdData.power * (1 + UpgradeView.Instance.PowerUpgradeAmount * 0.2f);
         if (GameManagers.Instance.capturedPreyData != null)
             speed = Mathf.Max(10, speed - GameManagers.Instance.capturedPreyData.preyWeight);
 

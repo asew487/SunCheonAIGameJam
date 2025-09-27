@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29770b02182a4ed4b8ed473dfc15cd4f, type: 3}
   m_Name: FirstTier
   m_EditorClassIdentifier: 
-  preyName: asd
-  preyDescription: fasfasdasdasd
-  capturedSprite: {fileID: 5753641508769658692, guid: bbab6c3f626a75d4a801e9bd4d1906b5, type: 3}
-  preyCalorie: 500
-  preyWeight: 50
+  preyName: 
+  preyDescription: 
+  capturedSprite: {fileID: 0}
+  worldSprite: {fileID: 0}
+  preyCalorie: 83
+  preyWeight: 12
   tier: 0
