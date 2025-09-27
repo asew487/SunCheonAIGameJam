@@ -41,7 +41,7 @@ public class Grap : Singleton<Grap>
     void Update()
     {
         // 스페이스바 입력 처리
-        if (Input.GetKey(KeyCode.Space))
+        if (!isClosing && Input.GetKeyDown(KeyCode.Space))
         {
             isClosing = true;
             Catch();
@@ -109,6 +109,7 @@ public class Grap : Singleton<Grap>
 
             Collider2D[] hitColliders = Physics2D.OverlapCircleAll(center, radius);
 
+            GameManagers.Instance.capturedPreyData = null;
             // hitColliders에 겹치는 오브젝트들이 저장됨
             foreach (var hitCollider in hitColliders)
             {

@@ -7,9 +7,12 @@ public class BirdData : ScriptableObject
 {
     [Header("Bird Information")]
     public int power;
-    public float maxStamina;
+    public int maxStamina;
     public float speed;
     public int kcal;
 
-    public int[] upgradeSteps;
+    [Header("Bird Upgrade")]
+    public int powerUpgradeAmount = 1;
+    public int staminaUpgradeAmount = 1;
+    public float speedUpgradeAmount = 1f;
 }

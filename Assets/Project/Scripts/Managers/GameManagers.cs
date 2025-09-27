@@ -28,7 +28,7 @@ public class GameManagers : Singleton<GameManagers>
     void Start()
     {
         Kcal = Crain.Instance.birdData.kcal;
-        breathTime = Crain.Instance.birdData.maxStamina;
+        breathTime = Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount;
     }
 
     void Update()
@@ -41,7 +41,7 @@ public class GameManagers : Singleton<GameManagers>
             Grap.Instance.BreathOut();
         }
 
-        UIManager.Instance.UpdateBreathBar(breathTime / Crain.Instance.birdData.maxStamina);
+        UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount));
 
         if (!isCrain && Input.GetKeyDown(KeyCode.Space))
         {
@@ -64,9 +64,8 @@ public class GameManagers : Singleton<GameManagers>
         Grap.Instance.ResetClawPositions();
         Crain.Instance.Init();
         UIManager.Instance.HideMeter();
-        breathTime = Crain.Instance.birdData.maxStamina;
+        breathTime = Crain.Instance.birdData.maxStamina * Crain.Instance.birdData.staminaUpgradeAmount;
 
-        // 먹는 동작? 애니메이션 수행 후 UI 뜨게? 
         if(capturedPreyData != null)
         {
             UIManager.Instance.ShowPreyData(capturedPreyData);

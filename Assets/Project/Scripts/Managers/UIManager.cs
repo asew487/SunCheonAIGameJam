@@ -21,8 +21,9 @@ public class UIManager : Singleton<UIManager>
     public GameObject Meter;
     public TextMeshProUGUI KcalText;
     public Image breathBar;
+    public GameObject UpgradeView;
 
-    [Header(" ----- Prey Á¤º¸ ÆÐ³Î -----")]
+    [Header(" ----- Prey ï¿½ï¿½ï¿½ï¿½ ï¿½Ð³ï¿½ -----")]
     public GameObject PreyDataPanel;
     public TextMeshProUGUI preyTierText;
     public TextMeshProUGUI preyNameText;
@@ -32,14 +33,14 @@ public class UIManager : Singleton<UIManager>
     public Image preyGlowEffect;
     public Material[] glowEffectMat;
 
-    // Æ¼¾î UI Ç¥½Ã¿ëÀ¸·Î ¸ÅÇÎ
+    // Æ¼ï¿½ï¿½ UI Ç¥ï¿½Ã¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     private static readonly Dictionary<ETier, string> tierNames = new()
 {
-    { ETier.FirstTier,  "Ä¿¸Õ" },
-    { ETier.SecondTier, "·¹¾î" },
-    { ETier.ThirdTier,  "½´ÆÛ" },
-    { ETier.FourthTier, "¿¡ÇÈ" },
-    { ETier.FifthTier,  "·¹Àü´õ¸®" }
+    { ETier.FirstTier,  "Ä¿ï¿½ï¿½" },
+    { ETier.SecondTier, "ï¿½ï¿½ï¿½ï¿½" },
+    { ETier.ThirdTier,  "ï¿½ï¿½ï¿½ï¿½" },
+    { ETier.FourthTier, "ï¿½ï¿½ï¿½ï¿½" },
+    { ETier.FifthTier,  "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" }
 };
 
     public void ShowMeter()
@@ -56,7 +57,7 @@ public class UIManager : Singleton<UIManager>
     {
         KcalText.text = GameManagers.Instance.Kcal.ToString() + " Kcal";
     }
-    
+
     public void UpdateBreathBar(float value)
     {
         breathBar.fillAmount = value;
@@ -64,7 +65,7 @@ public class UIManager : Singleton<UIManager>
 
     public void ShowPreyData(PreyData data)
     {
-        // UI ³»¿ë Ç¥½Ã
+        // UI ï¿½ï¿½ï¿½ï¿½ Ç¥ï¿½ï¿½
         PreyDataPanel.SetActive(true);
 
         preyNameText.text = data.preyName;
@@ -74,14 +75,19 @@ public class UIManager : Singleton<UIManager>
         preyGlowEffect.material = glowEffectMat[(int)data.tier];
         PreyTierToText(data.tier);
 
-        // °ÔÀÓ¿¡ Àû¿ëÇÒ °Í
+        // ï¿½ï¿½ï¿½Ó¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
         GameManagers.Instance.Kcal += data.preyCalorie;
         GameManagers.Instance.capturedPreyData = null;
-        // ToDo ¿òÁ÷ÀÓ ¸·±â, ½Ã°£ÃÊ ¾È Èå¸£°Ô ÇÏ±â
+        // ToDo ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, ï¿½Ã°ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½å¸£ï¿½ï¿½ ï¿½Ï±ï¿½
     }
 
     public void PreyTierToText(ETier tier)
     {
         preyTierText.text = tierNames.TryGetValue(tier, out var name) ? name : "-";
+    }
+    
+    public void SetActiveUpgradeView(bool isActive)
+    {
+        UpgradeView.SetActive(isActive);
     }
 }
