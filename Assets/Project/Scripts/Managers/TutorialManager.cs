@@ -50,13 +50,20 @@ public class TutorialManager : Singleton<TutorialManager>
 
     private IEnumerator RunStep(TutorialData step)
     {
+        if (step.isHappy || step.isTwinkle) JudgeEmotion(step);
+        else tutorialUI.InActiveEmotion();
+
+        tutorialUI.BirdProfileDoTween(); 
         SetActiveByType(step.type); // 타입에 맞는 오브젝트만 켬
+        tutorialUI.BirdProfile.sprite = step.birdProfile;
 
         for (int i = 0; i < step.tutorialText.Length; i++)
         {
             yield return tutorialUI.TypeLine(step.tutorialText[i], step.typingSpeed);
             if (step.isAutoProceed) yield return new WaitForSeconds(step.waitTime);
-            else yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Space));
+            yield return new WaitUntil(() =>
+                Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)
+            );
         }
 
         idx++;
@@ -70,10 +77,28 @@ public class TutorialManager : Singleton<TutorialManager>
         if (_map.TryGetValue(type, out var go) && go) go.SetActive(true);
     }
 
+    private void JudgeEmotion(TutorialData step)
+    {
+        if (step.isHappy)
+        {
+            tutorialUI.SetEmotion(true);
+        }
+        else if (step.isTwinkle)
+        {
+            tutorialUI.SetEmotion(false);
+        }
+    }
+
     private void EndTutorial()
     {
         tutorialUI.gameObject.SetActive(false);
         Debug.Log("튜토리얼 종료");
         isTutorial = false;
+    }
+
+    public void OnClickSkip()
+    {
+        isTutorial = false;
+        tutorialUI.gameObject.SetActive(false);
     }
 }
