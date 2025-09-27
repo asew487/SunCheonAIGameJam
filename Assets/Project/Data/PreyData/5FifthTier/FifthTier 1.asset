@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29770b02182a4ed4b8ed473dfc15cd4f, type: 3}
   m_Name: FifthTier 1
   m_EditorClassIdentifier: 
-  preyName: "\uD76C\uADC0\uBD89\uC740\uBC1C\uB9D0\uB625\uAC8C"
-  preyDescription: "\uBD89\uC740 \uBC1C\uB85C \uBAA8\uB798\uB97C \uD30C\uBA70 \uAC2F\uBC8C\uC744
-    \uD0D0\uD5D8\uD558\uB294 \uD76C\uADC0\uD55C \uC791\uC740 \uAC8C"
-  preySprite: {fileID: -823958846087581053, guid: 94d5cd2325a7b00499d98cc61e553232, type: 3}
+  preyName: "\uB9DD\uB465\uC5B4"
+  preyDescription: "\uC9C4\uC8FC\uC870\uAC1C \uC18D\uC5D0\uC11C \uC0B4\uBA70 \uC548\uC804\uD558\uAC8C
+    \uBA39\uC774\uB97C \uCC3E\uC544 \uBA39\uB294 \uADC0\uC5EC\uC6B4 \uAC2F\uBC8C
+    \uCE5C\uAD6C"
+  preySprite: {fileID: -3640918010913673852, guid: 2cef6f571c9df5942b0c77460dddddf2, type: 3}
   preyCalorie: 1400
   preyWeight: 95
   tier: 4

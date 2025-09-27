@@ -15,6 +15,8 @@ public class StrechNeck : MonoBehaviour
 
     private void Update()
     {
+        if (TutorialManager.Instance.isTutorial) return;
+
         if (target != null)
         {
             offset = transform.position - target.position;

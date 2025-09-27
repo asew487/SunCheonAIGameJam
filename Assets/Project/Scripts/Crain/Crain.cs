@@ -19,14 +19,19 @@ public class Crain : Singleton<Crain>
 
     void Update()
     {
-        int horizontalInput = (int)Input.GetAxisRaw("Horizontal");
-        if (horizontalInput > 0)
+        if (TutorialManager.Instance.isTutorial) return;
+
+        if (!GameManagers.Instance.IsCrain)
         {
-            Common.GetComponent<SpriteRenderer>().flipX = true;
-        }
-        else if (horizontalInput < 0)
-        {
-            Common.GetComponent<SpriteRenderer>().flipX = false;
+            int horizontalInput = (int)Input.GetAxisRaw("Horizontal");
+            if (horizontalInput > 0)
+            {
+                Common.GetComponent<SpriteRenderer>().flipX = true;
+            }
+            else if (horizontalInput < 0)
+            {
+                Common.GetComponent<SpriteRenderer>().flipX = false;
+            }
         }
     }
 
