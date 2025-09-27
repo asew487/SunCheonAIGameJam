@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29770b02182a4ed4b8ed473dfc15cd4f, type: 3}
   m_Name: ThirdTier 1
   m_EditorClassIdentifier: 
-  preyName: 
-  preyDescription: 
-  capturedSprite: {fileID: 0}
-  worldSprite: {fileID: 0}
+  preyName: "\uAE34\uBC1C\uB531\uCD1D\uC0C8\uC6B0"
+  preyDescription: "\uAE34 \uBC1C\uB85C \uBAA8\uB798\uB97C \uD30C\uD5E4\uCE58\uBA70
+    \uC791\uC740 \uBA39\uC774\uB97C \uC0AC\uB0E5\uD558\uB294 \uAC2F\uBC8C\uC758 \uBBFC\uCCA9\uD55C
+    \uC0AC\uB0E5\uAFBC"
+  preySprite: {fileID: -2542304565979922299, guid: 809ee7f5ce28fa54185afc8201d69afc, type: 3}
   preyCalorie: 398
   preyWeight: 50
   tier: 2
