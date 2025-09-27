@@ -25,6 +25,8 @@ public class TutorialUI : MonoBehaviour
             tutorialText.text += c;
             yield return new WaitForSeconds(typingSpeed);
         }
+
+        SoundManager.Instance.PlaySFX(SFX.SFX11_BBiyak);
     }
 
     public Tween BirdProfileDoTween(float duration = 0.3f)
