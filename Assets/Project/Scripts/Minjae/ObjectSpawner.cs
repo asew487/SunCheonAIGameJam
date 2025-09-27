@@ -190,6 +190,7 @@ public class ObjectSpawner : MonoBehaviour
                 var p = points[pos];
                 var prefab = bucket[rng.Next(bucket.Count)];
                 var obj = Instantiate(prefab, new Vector3(p.x, p.y, 0f), Quaternion.identity, spawnContainer);
+                obj.transform.localRotation = Quaternion.Euler(0, 0, rng.Next(360));
                 spawnedObjects[p] = obj;
             }
         }

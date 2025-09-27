@@ -24,6 +24,8 @@ public enum SFX
     SFX6_Enter,
     SFX7_Choking,
     SFX8_Tada,
+    SFX9_CheersSound,
+    SFX10_ClapSound,
 
     Count
 }

@@ -36,6 +36,7 @@ MonoBehaviour:
     - {fileID: 6796875896842615139, guid: 16b2aa7846afef746afeab5b37bde7dc, type: 3}
     - {fileID: 6796875896842615139, guid: 87b415d0a909bee4c9726385960ca906, type: 3}
     - {fileID: 6796875896842615139, guid: 512f9e064295f684ab8aa06b27b55e51, type: 3}
+    - {fileID: 6796875896842615139, guid: ac453be2577ac3841a11f0bea8831239, type: 3}
   - tier: 4
     prefabs:
     - {fileID: 6796875896842615139, guid: 8c913d62419835f44948115d53ec9017, type: 3}

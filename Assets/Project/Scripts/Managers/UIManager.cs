@@ -103,6 +103,11 @@ public class UIManager : Singleton<UIManager>
         preyImage.SetNativeSize();
         preyGlowEffect.material = glowEffectMat[(int)data.tier];
 
+        if (data.tier >= ETier.ThirdTier)
+        {
+            CameraManager.Instance.PlayFanfareEffects();
+        }
+
         GameManagers.Instance.Kcal += data.preyCalorie;
         SoundManager.Instance.PlaySFX(SFX.SFX8_Tada);
     }
