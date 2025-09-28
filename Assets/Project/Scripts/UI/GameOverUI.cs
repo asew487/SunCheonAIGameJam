@@ -21,10 +21,16 @@ public class GameOverUI : MonoBehaviour
     {
         scoreText.text = $"Kcal : {GameManagers.Instance.Kcal}";
         if (GameManagers.Instance.Kcal >= 50)
+        {
             image.sprite = sprites[0];
+            SoundManager.Instance.PlaySFX(SFX.SFX16_Win);
+        }
         else
+        {
             image.sprite = sprites[1];
-            
+            SoundManager.Instance.PlaySFX(SFX.SFX17_Fail);
+        }
+
         PlayAnimation();
     }
 

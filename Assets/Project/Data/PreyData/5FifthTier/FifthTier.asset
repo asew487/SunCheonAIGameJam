@@ -17,6 +17,6 @@ MonoBehaviour:
     \uAC78\uB7EC \uBA39\uC73C\uBA70 \uBC18\uC9DD\uC774\uB294 \uC9C4\uC8FC\uB97C \uD488\uB294
     \uAC2F\uBC8C\uC758 \uBCF4\uC11D"
   preySprite: {fileID: 2576074714295548939, guid: cc0ed9070d8336d4f86a9de64470afad, type: 3}
-  preyCalorie: 1500
+  preyCalorie: 10000
   preyWeight: 100
   tier: 4

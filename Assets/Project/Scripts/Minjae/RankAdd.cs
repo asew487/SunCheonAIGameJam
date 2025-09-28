@@ -9,24 +9,32 @@ public class RankAdd : MonoBehaviour
 {
     [SerializeField] RankingBoard board;
     [SerializeField] TMP_InputField inputName;
-    [SerializeField] bool isDeleteRanking;
-    private Button addButton;
+    [SerializeField] private Button addButton;
     private string[] bestName = new string[9];
-    private float[] bestScore = new float[9];
+    private int[] bestScore = new int[9];
+    private bool alreadyAdded = false;
 
     void Start()
     {
-        if (isDeleteRanking == true)
-        {
-            for (int i = 0; i < 10; i++)
-            {
-                PlayerPrefs.DeleteKey(i + "bestname");
-                PlayerPrefs.DeleteKey(i + "bestscore");
-            }
-        }
-        
-        addButton = GetComponent<Button>();
         addButton.onClick.AddListener(AddRank);
+    }
+    void OnEnable()
+    {
+        if (alreadyAdded)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+    }
+
+    [ContextMenu("DeleteData")]
+    public void DeleteData()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            PlayerPrefs.DeleteKey(i + "BestName");
+            PlayerPrefs.DeleteKey(i + "BestScore");
+        }
     }
 
     public void AddRank()
@@ -34,14 +42,14 @@ public class RankAdd : MonoBehaviour
         if (inputName.text.Length == 0) { return; }
 
         string name = inputName.text;
-        float score = GameManagers.Instance.Kcal;
+        int score = GameManagers.Instance.Kcal;
         string tmpName = "";
-        float tmpScore = 0;
+        int tmpScore = 0;
 
         for (int i = 0; i < 9; i++)
         {
             bestName[i] = PlayerPrefs.GetString(i + "BestName");
-            bestScore[i] = PlayerPrefs.GetFloat(i + "BestScore");
+            bestScore[i] = PlayerPrefs.GetInt(i + "BestScore");
 
             while (bestScore[i] < score)
             {
@@ -51,7 +59,7 @@ public class RankAdd : MonoBehaviour
                 bestScore[i] = score;
 
                 PlayerPrefs.SetString(i.ToString() + "BestName", name);
-                PlayerPrefs.SetFloat(i + "BestScore", score);
+                PlayerPrefs.SetInt(i + "BestScore", score);
 
                 name = tmpName;
                 score = tmpScore;
@@ -61,9 +69,10 @@ public class RankAdd : MonoBehaviour
         for (int i = 0; i < 9; i++)
         {
             PlayerPrefs.SetString(i.ToString() + "BestName", bestName[i]);
-            PlayerPrefs.SetFloat(i + "BestScore", bestScore[i]);
+            PlayerPrefs.SetInt(i + "BestScore", bestScore[i]);
         }
 
+        alreadyAdded = true;
         board.BoardUpdate();
     }
 }

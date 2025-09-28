@@ -5,6 +5,7 @@ using UnityEngine;
 public class SunMove : MonoBehaviour
 {
     [SerializeField] private Sky[] skies;
+    [SerializeField] private ColorFade colorFade;
     [SerializeField] private Transform target;   // ��ǥ ����
     [SerializeField] private float duration = 2f; // �̵� �ð� (��)
     [SerializeField] private float arcHeight = 3f; // ������ ����
@@ -36,6 +37,7 @@ public class SunMove : MonoBehaviour
                     isMidNight = true;
                     skies[0].FadeOut();
                     skies[1].FadeIn();
+                    colorFade.FadeToColor(0);
                 }
             }
             if (t >= 1f)
@@ -45,6 +47,7 @@ public class SunMove : MonoBehaviour
                     isNight = true;
                     skies[1].FadeOut();
                     skies[2].FadeIn();
+                    colorFade.FadeToColor(1);
                 }
             }
 

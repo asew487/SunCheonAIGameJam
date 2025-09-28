@@ -15,4 +15,4 @@ MonoBehaviour:
   power: 30
   maxStamina: 10
   speed: 5
-  kcal: 100
+  kcal: 500

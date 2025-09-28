@@ -31,6 +31,8 @@ public enum SFX
     SFX13_gma,
     SFX14_dururung,
     SFX15_Ooo,
+    SFX16_Win,
+    SFX17_Fail,
 
 
     Count
