@@ -70,7 +70,7 @@ public class SoundManager : MonoBehaviour
 
         set
         {
-            Mixer.SetFloat("MasterSound", Mathf.Log10(value) * 20);
+            Mixer.SetFloat("MasterSound", value <= 0 ? -80f : Mathf.Log10(value) * 20f);
         }
     }
     // AudioMixer - BGM 볼륨
@@ -85,7 +85,7 @@ public class SoundManager : MonoBehaviour
 
         set
         {
-            Mixer.SetFloat("BGMSound", Mathf.Log10(value) * 20);
+            Mixer.SetFloat("BGMSound", value <= 0 ? -80f : Mathf.Log10(value) * 20f);
         }
     }
     // AudioMixer - SFX 볼륨
@@ -100,7 +100,7 @@ public class SoundManager : MonoBehaviour
 
         set
         {
-            Mixer.SetFloat("SFXSound", Mathf.Log10(value) * 20);
+            Mixer.SetFloat("SFXSound", value <= 0 ? -80f : Mathf.Log10(value) * 20f);
         }
     }
 

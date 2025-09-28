@@ -29,7 +29,13 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 0
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: fb3077303b80fe84abb61887bf716c66
+    name: BGMSound
+  - guid: 581ba6b1c18e3eb4286f949e75167834
+    name: MasterSound
+  - guid: 9fb9dc72e183d0246b8b9abb6b130503
+    name: SFXSound
   m_AudioMixerGroupViews:
   - guids:
     - b50503fcd3d3b124d97f572ebc34a2d2
