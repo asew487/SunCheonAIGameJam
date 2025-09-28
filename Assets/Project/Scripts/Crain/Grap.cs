@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Jo1;
-using UnityEditor;
 using UnityEngine;
 
 public class Grap : Singleton<Grap>
@@ -45,7 +44,7 @@ public class Grap : Singleton<Grap>
         if (currentCooltimeSpace > 0f)
             currentCooltimeSpace -= Time.deltaTime;
         // 스페이스바 입력 처리
-        if (!isClosing && currentCooltimeSpace <= 0f && Input.GetKeyDown(KeyCode.Space))
+        if (GameManagers.Instance.IsCrain && !isClosing && currentCooltimeSpace <= 0f && Input.GetKeyDown(KeyCode.Space))
         {
             currentCooltimeSpace = cooltimeSpace;
             isClosing = true;
@@ -53,7 +52,7 @@ public class Grap : Singleton<Grap>
         }
 
         // 부리 닫기
-        if (isClosing)
+        if (GameManagers.Instance.IsCrain && isClosing)
         {
             CloseClaws();
         }
@@ -94,15 +93,12 @@ public class Grap : Singleton<Grap>
 
     public void ResetClawPositions()
     {
-        if (leftClaw != null && rightClaw != null)
-        {
-            isClosing = false;
-            leftClawBlocked = false;
-            rightClawBlocked = false;
+        isClosing = false;
+        leftClawBlocked = false;
+        rightClawBlocked = false;
 
-            leftClaw.localRotation = Quaternion.Euler(0, 0, leftClawInitialRotation);
-            rightClaw.localRotation = Quaternion.Euler(0, 0, rightClawInitialRotation);
-        }
+        leftClaw.localRotation = Quaternion.Euler(0, 0, leftClawInitialRotation);
+        rightClaw.localRotation = Quaternion.Euler(0, 0, rightClawInitialRotation);
     }
 
     void Catch()

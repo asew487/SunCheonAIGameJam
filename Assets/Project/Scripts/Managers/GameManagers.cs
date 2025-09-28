@@ -44,7 +44,7 @@ public class GameManagers : Singleton<GameManagers>
     void Update()
     {
         cooldownTime -= Mathf.Clamp(Time.deltaTime, 0, float.MaxValue);
-        if (TutorialManager.Instance.isTutorial) return;
+        if (TutorialManager.Instance.isTutorial || isGameOver) return;
 
         if (isCrain && breathTime > 0)
             breathTime -= Time.deltaTime;
@@ -105,13 +105,14 @@ public class GameManagers : Singleton<GameManagers>
         breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f);
 
         Invoke(nameof(ShowPreyData), 0.6f);
+        cooldownTime = 0.7f;
         CameraManager.Instance.SetFollowOffsetY(5.5f);
         VignetteEffect(false);
         if (capturedPreyData)
         {
             CrainAnimator.Instance.HeadUpAnimation();
         }
-            
+
         isDrown = false;
     }
 
@@ -120,6 +121,12 @@ public class GameManagers : Singleton<GameManagers>
         if (capturedPreyData != null)
         {
             UIManager.Instance.ShowPreyData(capturedPreyData);
+        }
+
+        if (kcal < 50)
+        {
+            UIManager.Instance.ShowGameOverUI();
+            isGameOver = true;
         }
     }
 
