@@ -102,7 +102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d65166c307bbcd43b6dace82bb344cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  preyData: {fileID: 11400000, guid: 6b1cd00ffc2634d4fb4ff213b915fc78, type: 2}
+  preyData: {fileID: 11400000, guid: 1101a9433862ee64784b0c8083069bd8, type: 2}
 --- !u!58 &3287729091450221031
 CircleCollider2D:
   m_ObjectHideFlags: 0

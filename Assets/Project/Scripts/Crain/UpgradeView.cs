@@ -52,6 +52,11 @@ public class UpgradeView : Singleton<UpgradeView>
     void Update()
     {
         UpdateButtonStates();
+
+        if (Input.GetKeyDown(KeyCode.Escape) && gameObject.activeSelf)
+        {
+            gameObject.SetActive(false);
+        }
     }
 
     void UpdateButtonStates()
