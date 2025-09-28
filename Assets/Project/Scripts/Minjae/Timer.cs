@@ -57,6 +57,6 @@ public class Timer : MonoBehaviour
     private void NotifyGameOver()
     {
         GameManagers.Instance.isGameOver = true;
-        UIManager.Instance.fade.StartFadeOut();
+        UIManager.Instance.ShowGameOverUI();
     }
 }

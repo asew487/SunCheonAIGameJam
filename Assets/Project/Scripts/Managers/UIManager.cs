@@ -17,6 +17,7 @@ public class UIManager : Singleton<UIManager>
         Meter.SetActive(false);
         PreyDataPanel.SetActive(false);
         UpgradeView.SetActive(false);
+        gameOverUI.gameObject.SetActive(false);
 
         if (fade != null)
         {
@@ -154,9 +155,18 @@ public class UIManager : Singleton<UIManager>
 
         SceneManager.LoadScene(index);
     }
-    
+
     public bool IsUIPopup()
     {
         return PreyDataPanel.activeSelf || UpgradeView.activeSelf;
+    }
+
+    [SerializeField] private GameOverUI gameOverUI;
+    public void ShowGameOverUI()
+    {
+        if (gameOverUI != null)
+        {
+            gameOverUI.gameObject.SetActive(true);
+        }
     }
 }
