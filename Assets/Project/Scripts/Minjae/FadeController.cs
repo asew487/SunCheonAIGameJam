@@ -5,6 +5,7 @@ public class FadeController : MonoBehaviour
 {
     [SerializeField] Material material;
     [SerializeField] float fadeDuration = 3f;
+
     void Start()
     {
         material.SetFloat("_Radius", 1f);
