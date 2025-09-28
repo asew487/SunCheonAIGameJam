@@ -13,7 +13,6 @@ public class SettingView : MonoBehaviour
     void Start()
     {
         SoundManager.Instance.PlayBgm(BGM.BGM1_Main, true);
-
         masterVolume.SetValueWithoutNotify(SoundManager.Instance.MasterSoundVolume);
         bgmVolume.SetValueWithoutNotify(SoundManager.Instance.BGMSoundVolume);
         sfxVolume.SetValueWithoutNotify(SoundManager.Instance.SFXSoundVolume);
@@ -48,7 +47,7 @@ public class SettingView : MonoBehaviour
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false; 
 #else
-    Application.Quit(); // ºôµåµÈ ½ÇÇà ÆÄÀÏ Á¾·á
+    Application.Quit(); // ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 #endif
     }
 }

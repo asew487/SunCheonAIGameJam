@@ -11,6 +11,11 @@ public class FadeController : MonoBehaviour
         material.SetFloat("_Radius", 1f);
     }
 
+    void OnDestroy()
+    {
+        material.SetFloat("_Radius", 1f);
+    }
+
     public void StartFadeIn()
     {
         StopCoroutine(FadeIn(fadeDuration));

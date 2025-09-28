@@ -45,5 +45,8 @@ TagManager:
   - name: Fanfare
     uniqueID: 3953269741
     locked: 0
+  - name: Cloude
+    uniqueID: 2538597089
+    locked: 0
   m_RenderingLayers:
   - Default
