@@ -8452,11 +8452,11 @@ MonoBehaviour:
   preyTierList: {fileID: 11400000, guid: d2572032dffc6934f9959ea61c401f39, type: 2}
   tierWeights:
   - tier: 1
-    weight: 0.6
+    weight: 0.5
   - tier: 2
     weight: 0.3
   - tier: 3
-    weight: 0.1
+    weight: 0.2
   spawnContainer: {fileID: 6323149155957342699}
   mapTransform: {fileID: 861734485}
   mapOffset: {x: 0, y: 0}
@@ -14832,11 +14832,11 @@ MonoBehaviour:
   preyTierList: {fileID: 11400000, guid: d2572032dffc6934f9959ea61c401f39, type: 2}
   tierWeights:
   - tier: 2
-    weight: 0.6
+    weight: 0.5
   - tier: 3
     weight: 0.3
   - tier: 4
-    weight: 0.1
+    weight: 0.2
   spawnContainer: {fileID: 6323149155957342699}
   mapTransform: {fileID: 1480051872}
   mapOffset: {x: 0, y: 0}
@@ -21478,11 +21478,11 @@ MonoBehaviour:
   preyTierList: {fileID: 11400000, guid: d2572032dffc6934f9959ea61c401f39, type: 2}
   tierWeights:
   - tier: 0
-    weight: 0.6
+    weight: 0.5
   - tier: 1
     weight: 0.3
   - tier: 2
-    weight: 0.1
+    weight: 0.2
   spawnContainer: {fileID: 6323149155957342699}
   mapTransform: {fileID: 8896122257295005242}
   mapOffset: {x: 0, y: -2.46}

@@ -38,7 +38,7 @@ public class GameManagers : Singleton<GameManagers>
 
     public void InitBreathTime()
     {
-        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f);
+        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.12f);
     }
 
     void Update()
@@ -60,7 +60,7 @@ public class GameManagers : Singleton<GameManagers>
             SoundManager.Instance.PlaySFX(SFX.SFX7_Choking);
         }
 
-        UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f)));
+        UIManager.Instance.UpdateBreathBar(breathTime / (Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.12f)));
 
         if (!isCrain && cooldownTime <= 0 && !UIManager.Instance.IsUIPopup() && Input.GetKeyDown(KeyCode.Space))
         {
@@ -102,7 +102,7 @@ public class GameManagers : Singleton<GameManagers>
         Grap.Instance.ResetClawPositions();
         Crain.Instance.Init();
         UIManager.Instance.HideMeter();
-        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.15f);
+        breathTime = Crain.Instance.birdData.maxStamina * (1 + UpgradeView.Instance.StaminaUpgradeAmount * 0.12f);
 
         Invoke(nameof(ShowPreyData), 0.6f);
         cooldownTime = 0.7f;
