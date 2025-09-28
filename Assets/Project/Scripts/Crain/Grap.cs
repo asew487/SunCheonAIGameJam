@@ -38,8 +38,8 @@ public class Grap : Singleton<Grap>
         }
     }
 
-    float cooltimeSpace = 0.9f;
-    float currentCooltimeSpace = 0f;
+    public float cooltimeSpace = 0.9f;
+    public float currentCooltimeSpace = 0f;
     void Update()
     {
         if (currentCooltimeSpace > 0f)
@@ -132,10 +132,16 @@ public class Grap : Singleton<Grap>
         }
     }
 
+    public HitFX hitFX;
+
     public void BreathOut()
     {
         isClosing = true;
         leftClawBlocked = true;
         rightClawBlocked = true;
+        if (hitFX != null)
+        {
+            hitFX.Flash();
+        }
     }
 }

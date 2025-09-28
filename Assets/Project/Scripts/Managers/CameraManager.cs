@@ -9,12 +9,14 @@ public class CameraManager : Singleton<CameraManager>
 {
     CinemachineCamera cinemachineCamera;
     CinemachineConfiner2D cinemachineConfiner;
+    CinemachineFollow cinemachineFollow;
     public Volume vignetteVolume;
 
     protected override void OnAwake()
     {
         cinemachineCamera = GetComponent<CinemachineCamera>();
         cinemachineConfiner = GetComponent<CinemachineConfiner2D>();
+        cinemachineFollow = GetComponent<CinemachineFollow>();
     }
 
     public void SetFollow(Transform target)
@@ -68,5 +70,15 @@ public class CameraManager : Singleton<CameraManager>
         }
         SoundManager.Instance.PlaySFX(SFX.SFX9_CheersSound);
         SoundManager.Instance.PlaySFX(SFX.SFX10_ClapSound);
+    }
+
+    public void SetFollowOffsetY(float y)
+    {
+        if (cinemachineFollow != null)
+        {
+            var offset = cinemachineFollow.FollowOffset;
+            offset.y = y;
+            cinemachineFollow.FollowOffset = offset;
+        }
     }
 }

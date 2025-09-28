@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum ETutorialType { None,Stretch, Cal, Upgrade, Breath, GameOver}
@@ -13,4 +14,6 @@ public class TutorialData : ScriptableObject
 
     public bool isHappy = false;
     public bool isTwinkle = false;
+
+    public SFX[] textSfx;
 }

@@ -59,6 +59,8 @@ public class TutorialManager : Singleton<TutorialManager>
 
         for (int i = 0; i < step.tutorialText.Length; i++)
         {
+            SoundManager.Instance.PlaySFX(step.textSfx[i]);
+
             yield return tutorialUI.TypeLine(step.tutorialText[i], step.typingSpeed);
             if (step.isAutoProceed) yield return new WaitForSeconds(step.waitTime);
             yield return new WaitUntil(() =>
@@ -100,5 +102,6 @@ public class TutorialManager : Singleton<TutorialManager>
     {
         isTutorial = false;
         tutorialUI.gameObject.SetActive(false);
+        this.gameObject.SetActive(false);
     }
 }

@@ -17,6 +17,7 @@ public class ObjectSpawner : MonoBehaviour
 
     public Transform spawnContainer;
     public Transform mapTransform;
+    public Vector2 mapOffset = Vector2.zero; // ★ 맵 오프셋
     public float minDistance = 10f;
     public float mapWidth = 1000f;
     public float mapHeight = 1000f;
@@ -98,10 +99,12 @@ public class ObjectSpawner : MonoBehaviour
     {
         spawnedObjects.Clear();
 
-        float sx = mapTr.position.x - mapWidth * 0.5f;
-        float sy = mapTr.position.y - mapHeight * 0.5f;
-        float ex = mapTr.position.x + mapWidth * 0.5f;
-        float ey = mapTr.position.y + mapHeight * 0.5f;
+        // 맵 오프셋 적용
+        Vector3 mapCenter = mapTr.position + (Vector3)mapOffset;
+        float sx = mapCenter.x - mapWidth * 0.5f;
+        float sy = mapCenter.y - mapHeight * 0.5f;
+        float ex = mapCenter.x + mapWidth * 0.5f;
+        float ey = mapCenter.y + mapHeight * 0.5f;
 
         var points = GeneratePoints(sx, sy, ex, ey, mapWidth, mapHeight, spawnCount);
         SpawnByTier(points);
@@ -201,6 +204,17 @@ public class ObjectSpawner : MonoBehaviour
         float res = 0f, f = 1f / baseNum; int i = index;
         while (i > 0) { res += f * (i % baseNum); i /= baseNum; f /= baseNum; }
         return res;
+    }
+
+    // 스폰 범위 표시
+    void OnDrawGizmos()
+    {
+        Transform mapTr = mapTransform ? mapTransform : transform;
+        Vector3 center = mapTr.position + (Vector3)mapOffset; // 오프셋 적용
+        Vector3 size = new Vector3(mapWidth, mapHeight, 0f);
+
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireCube(center, size);
     }
 }
 

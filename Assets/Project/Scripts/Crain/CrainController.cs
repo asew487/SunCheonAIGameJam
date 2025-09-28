@@ -10,7 +10,6 @@ public class CrainController : MonoBehaviour
     private float initialYPosition;
     CompositeCollider2D collider2D;
     SpriteRenderer spriteRenderer;
-    public GameObject beak;
 
     public Sprite[] images = new Sprite[2];
     
@@ -73,10 +72,10 @@ public class CrainController : MonoBehaviour
         }
 
         // Y 좌표 제한 확인
-            if (transform.position.y >= initialYPosition && moveInput.y > 0)
-            {
-                moveInput.y = 0; // 위쪽 이동 차단
-            }
+        if (transform.position.y >= initialYPosition && moveInput.y > 0)
+        {
+            moveInput.y = 0; // 위쪽 이동 차단
+        }
 
         if (!GameManagers.Instance.IsCrain)
         {
@@ -167,13 +166,11 @@ public class CrainController : MonoBehaviour
     {
         collider2D.isTrigger = true; // 충돌 비활성화
         spriteRenderer.enabled = false; // 스프라이트 렌더러 비활성화
-        beak.SetActive(false); // 부리 비활성화
     }
 
     public void Show()
     {
         collider2D.isTrigger = false; // 충돌 활성화
         spriteRenderer.enabled = true; // 스프라이트 렌더러 활성화
-        beak.SetActive(true); // 부리 활성화
     }
 }

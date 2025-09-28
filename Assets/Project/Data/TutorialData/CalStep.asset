@@ -22,3 +22,6 @@ MonoBehaviour:
   isAutoProceed: 0
   type: 2
   birdProfile: {fileID: 21300000, guid: f29a21fd203046f4d8d6a78ad26aa05a, type: 3}
+  isHappy: 0
+  isTwinkle: 0
+  textSfx: 0f0000000e000000

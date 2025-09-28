@@ -6,7 +6,6 @@ public class Meter : MonoBehaviour
 {
     [SerializeField] Transform playerTransform;
     [SerializeField] float underGroundVerticalValue;
-    [SerializeField] Image meterBarImage;
     [SerializeField] GameObject meterSideObject;
     [SerializeField] Transform meterSideStart;
     [SerializeField] Transform meterSideEnd;
@@ -18,7 +17,6 @@ public class Meter : MonoBehaviour
 
     void Start()
     {
-        meterBarImage.fillAmount = 0;
         overGroundVerticalValue = playerTransform.transform.position.y;
         meterSideObject.transform.position = meterSideStart.transform.position;
         underGroundVerticalValue = Mathf.Abs(underGroundVerticalValue);
@@ -41,7 +39,6 @@ public class Meter : MonoBehaviour
     private void MeterBarMove()
     {
         fillAmount = playerVerticalValue / underGroundVerticalValue;
-        meterBarImage.fillAmount = Mathf.Clamp01(fillAmount);
     }
 
     private void MeterSideObjectMove()

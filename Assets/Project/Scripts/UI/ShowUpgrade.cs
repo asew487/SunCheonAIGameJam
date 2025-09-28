@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
 
 public class ShowUpgrade : MonoBehaviour
 {
@@ -24,6 +26,12 @@ public class ShowUpgrade : MonoBehaviour
     
     void CheckMouseClick()
     {
+        // UI가 마우스를 차단하고 있는지 확인
+        if (IsPointerOverUIElement())
+        {
+            return; // UI가 위에 있으면 클릭 무시
+        }
+        
         // 마우스 월드 포지션 계산
         Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mouseWorldPos.z = 0f;
@@ -35,6 +43,23 @@ public class ShowUpgrade : MonoBehaviour
         }
     }
     
+    bool IsPointerOverUIElement()
+    {
+        // EventSystem이 없으면 false 반환
+        if (EventSystem.current == null)
+            return false;
+            
+        // 마우스 포인터 데이터 생성
+        PointerEventData eventData = new PointerEventData(EventSystem.current);
+        eventData.position = Input.mousePosition;
+        
+        // UI 요소 감지
+        List<RaycastResult> results = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(eventData, results);
+        
+        return results.Count > 0;
+    }
+    
     void OnClick()
     {
         UIManager.Instance.SetActiveUpgradeView(true);
@@ -43,6 +68,10 @@ public class ShowUpgrade : MonoBehaviour
     // OnMouseDown 이벤트를 사용하는 대안 방법 (Collider2D가 있을 때 작동)
     void OnMouseDown()
     {
-        OnClick();
+        // UI 차단 확인 후 실행
+        if (!IsPointerOverUIElement())
+        {
+            OnClick();
+        }
     }
 }

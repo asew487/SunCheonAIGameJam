@@ -87,7 +87,7 @@ public class UpgradeView : Singleton<UpgradeView>
 
     public void PowerUpgrade()
     {
-        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curPowerUpgradeCost && powerUpgradeAmount < 30 && GameManagers.Instance.Kcal > 100)
+        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curPowerUpgradeCost && powerUpgradeAmount < 30 && GameManagers.Instance.Kcal - curPowerUpgradeCost >= 50)
         {
             // kcal 소비
             GameManagers.Instance.Kcal -= curPowerUpgradeCost;
@@ -100,7 +100,7 @@ public class UpgradeView : Singleton<UpgradeView>
 
     public void SpeedUpgrade()
     {
-        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curSpeedUpgradeCost && speedUpgradeAmount < 30 && GameManagers.Instance.Kcal > 100)
+        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curSpeedUpgradeCost && speedUpgradeAmount < 30 && GameManagers.Instance.Kcal - curSpeedUpgradeCost >= 50)
         {
             // kcal 소비
             GameManagers.Instance.Kcal -= curSpeedUpgradeCost;
@@ -113,7 +113,7 @@ public class UpgradeView : Singleton<UpgradeView>
 
     public void DivingUpgrade()
     {
-        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curStaminaUpgradeCost && staminaUpgradeAmount < 30 && GameManagers.Instance.Kcal > 100)
+        if (GameManagers.Instance != null && GameManagers.Instance.Kcal >= curStaminaUpgradeCost && staminaUpgradeAmount < 30 && GameManagers.Instance.Kcal - curStaminaUpgradeCost >= 50)
         {
             // kcal 소비
             GameManagers.Instance.Kcal -= curStaminaUpgradeCost;
